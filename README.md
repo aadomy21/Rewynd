@@ -30,9 +30,10 @@ Record, clip, edit, stream and share your games — light on your PC. While you 
 
 ## Share
 
+- **Share as a link** — clips up to 230 MB play right inside Discord, and open in a player page anywhere else (links last 2 days)
 - **Fit for Discord** — shrinks a clip under the upload limit and copies it, ready to paste
 - **Post to a Discord channel** automatically, and show what you're playing on your Discord profile
-- **The Lobby** — share clips with friends: feed, likes, reactions, comments with timestamps, @tags, Clip of the Week
+- **The Lobby** — share clips with friends: feed, likes, reactions, comments with timestamps, @tags, Clip of the Week, and share links that open the clip in Rewynd
 - **Friends & chats** — message friends, send pictures, GIFs and clips
 - **Post on TikTok, Instagram, X or Reddit** in a couple of clicks
 - **Profiles** with a picture, banner, level, badges, collections, hours recorded and **the colours of your theme**. Open anyone's from their name on a comment, a chat, people search or the Market
