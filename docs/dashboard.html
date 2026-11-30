@@ -157,7 +157,7 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .clip .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
 .clip .acts .btn { flex: 1 1 auto; }
 .more { position: relative; }
-.menu { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; min-width: 200px; padding: 6px; border-radius: 12px; background: #1b1e29; border: 1px solid #343850; box-shadow: 0 20px 50px -12px #000; display: grid; }
+.menu { position: fixed; z-index: 60; max-height: calc(100vh - 16px); overflow-y: auto; min-width: 200px; padding: 6px; border-radius: 12px; background: #1b1e29; border: 1px solid #343850; box-shadow: 0 20px 50px -12px #000; display: grid; }
 .menu button, .menu a { display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: transparent; padding: 9px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; color: var(--fg); }
 .menu button:hover, .menu a:hover { background: var(--panel2); }
 .menu .red { color: #ff9aa6; }
@@ -666,9 +666,25 @@ footer .mark { width: 20px; height: 20px; }
     }).join("");
   }
 
-  function closeMenus() { $$(".menu").forEach((m) => m.remove()); }
-  document.addEventListener("click", (e) => { if (!e.target.closest(".more")) closeMenus(); });
+  function closeMenus() { $$(".menu").forEach((m) => m.remove()); menuBtn?.setAttribute("aria-expanded", "false"); menuBtn = null; }
+  // the menu lives on the page (not inside the card, which would cut it off): below the button when it fits, else above,
+  // right-aligned to it and kept on screen
+  let menuBtn = null;
+  document.addEventListener("click", (e) => { if (!e.target.closest(".more") && !e.target.closest(".menu")) closeMenus(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
+  addEventListener("resize", () => closeMenus());
+  addEventListener("scroll", () => closeMenus(), { passive: true });
+  function placeMenu(m, b) {
+    const r = b.getBoundingClientRect(), h = m.offsetHeight, w = m.offsetWidth, gap = 6, pad = 8;
+    const below = r.bottom + gap + h <= innerHeight - pad || r.top - gap - h < pad;
+    m.style.top = Math.max(pad, Math.min(below ? r.bottom + gap : r.top - gap - h, innerHeight - pad - h)) + "px";
+    m.style.left = Math.max(pad, Math.min(r.right - w, innerWidth - pad - w)) + "px";
+  }
+  async function clipAct(act, c) {
+    if (act === "edit") { closeMenus(); editClip(c); }
+    else if (act === "vis") { closeMenus(); await saveClip(c, { visibility: c.visibility === "public" ? "private" : "public" }); }
+    else if (act === "del") { closeMenus(); delClip(c); }
+  }
 
   $("#clips").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-act]"); if (!b) return;
@@ -678,7 +694,7 @@ footer .mark { width: 20px; height: 20px; }
       try { await navigator.clipboard.writeText(link); toast(c.visibility === "public" ? "Share link copied" : "Link copied. It's private, so only people allowed in can watch it."); }
       catch { prompt("Copy the link:", link); }
     } else if (b.dataset.act === "menu") {
-      const open = b.parentElement.querySelector(".menu"); closeMenus(); if (open) return;
+      const again = menuBtn === b; closeMenus(); if (again) return;
       const yt = c.youtube_id && c.status === "ready" ? `https://www.youtube.com/watch?v=${encodeURIComponent(c.youtube_id)}` : null;
       const m = document.createElement("div"); m.className = "menu"; m.setAttribute("role", "menu");
       m.innerHTML = `<a role="menuitem" href="rewynd://clip/${esc(id)}">Watch in Rewynd</a>
@@ -687,10 +703,10 @@ footer .mark { width: 20px; height: 20px; }
         <hr><button role="menuitem" type="button" data-act="edit">Rename or change visibility</button>
         <button role="menuitem" type="button" data-act="vis">Make ${c.visibility === "public" ? "private" : "public"}</button>
         <hr><button role="menuitem" type="button" class="red" data-act="del">Delete</button>`;
-      b.parentElement.append(m);
-    } else if (b.dataset.act === "edit") { closeMenus(); editClip(c); }
-    else if (b.dataset.act === "vis") { closeMenus(); await saveClip(c, { visibility: c.visibility === "public" ? "private" : "public" }); }
-    else if (b.dataset.act === "del") { closeMenus(); delClip(c); }
+      m.addEventListener("click", (ev) => { const a = ev.target.closest("[data-act]"); if (a) clipAct(a.dataset.act, c); else if (ev.target.closest("a")) closeMenus(); });
+      document.body.append(m); placeMenu(m, b);
+      menuBtn = b; b.setAttribute("aria-expanded", "true");
+    } else clipAct(b.dataset.act, c);
   });
   $$(".seg button").forEach((b) => b.addEventListener("click", () => { $$(".seg button").forEach((x) => x.classList.toggle("on", x === b)); filter = b.dataset.f; renderClips(); }));
   $("#q").addEventListener("input", renderClips);
