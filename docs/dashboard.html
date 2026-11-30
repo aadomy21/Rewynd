@@ -649,7 +649,6 @@ footer .mark { width: 20px; height: 20px; }
     }
     if (!list.length) { $("#clips").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Nothing matches</b>Try another filter or search.</div>`; return; }
     $("#clips").innerHTML = list.map((c) => {
-      const yt = c.youtube_id && c.status === "ready" ? `https://www.youtube.com/watch?v=${encodeURIComponent(c.youtube_id)}` : null;
       const thumb = c.youtube_id ? ` style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(c.youtube_id)}/mqdefault.jpg')"` : "";
       return `<article class="card clip" data-id="${esc(c.id)}">
         <a class="thumb"${thumb} href="rewynd://clip/${esc(c.id)}" title="Watch in Rewynd"><span class="st">${statusTag(c)}</span><span class="play">${ICON.play}</span><span class="len">${dur(c.duration_s)}</span></a>
@@ -695,11 +694,9 @@ footer .mark { width: 20px; height: 20px; }
       catch { prompt("Copy the link:", link); }
     } else if (b.dataset.act === "menu") {
       const again = menuBtn === b; closeMenus(); if (again) return;
-      const yt = c.youtube_id && c.status === "ready" ? `https://www.youtube.com/watch?v=${encodeURIComponent(c.youtube_id)}` : null;
       const m = document.createElement("div"); m.className = "menu"; m.setAttribute("role", "menu");
       m.innerHTML = `<a role="menuitem" href="rewynd://clip/${esc(id)}">Watch in Rewynd</a>
         <a role="menuitem" href="${esc(link)}" target="_blank" rel="noopener">Open share page</a>
-        ${yt ? `<a role="menuitem" href="${esc(yt)}" target="_blank" rel="noopener">Open the video file (YouTube)</a>` : ""}
         <hr><button role="menuitem" type="button" data-act="edit">Rename or change visibility</button>
         <button role="menuitem" type="button" data-act="vis">Make ${c.visibility === "public" ? "private" : "public"}</button>
         <hr><button role="menuitem" type="button" class="red" data-act="del">Delete</button>`;
