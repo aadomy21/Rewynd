@@ -558,6 +558,7 @@ footer .mark { width: 20px; height: 20px; }
       clips = list.data ?? [];
       appSet = sets.error ? { missing: true } : sets.data;
       render({ card, look, badges, week });
+      watchSettings();
     } catch (e) {
       console.error(e);
       show("gate"); gateMsg("Couldn't load your dashboard: " + (e.message || e));
@@ -780,6 +781,22 @@ footer .mark { width: 20px; height: 20px; }
   ];
   const HOTKEYS = [["Overlay", "Open or close the overlay"], ["Clip", "Save a clip"], ["Replay", "Instant replay on or off"], ["Record", "Start or stop recording"], ["Pause", "Pause or resume"], ["Screenshot", "Screenshot"], ["ScreenshotArea", "Screenshot an area"], ["VoiceToggle", "Voice changer on or off"], ["MicMute", "Mic on or off for all apps"], ["Camera", "Camera on or off for all apps"]];
   let draft = {};
+
+  // while changes wait for the app, look again every 15 s (and when you come back to the tab) so "Waiting" clears by itself
+  let setWatch = null;
+  async function refreshSettings() {
+    if (DEMO || !me || !appSet || appSet.missing || document.hidden) return;
+    const { data, error } = await sb.from("app_settings").select("data,requested,app_version,synced_at,requested_at").eq("owner", me.id).maybeSingle();
+    if (error || !data) return;
+    const before = JSON.stringify([appSet.data, appSet.requested, appSet.synced_at]);
+    appSet = data;
+    if (JSON.stringify([data.data, data.requested, data.synced_at]) !== before && !Object.keys(draft).length) renderSettings();
+  }
+  function watchSettings() {
+    if (setWatch || DEMO) return;
+    setWatch = setInterval(() => { if (Object.keys(appSet?.requested || {}).length) refreshSettings(); }, 15000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshSettings(); });
+  }
 
   function renderSettings() {
     const card = $("#setCard");
