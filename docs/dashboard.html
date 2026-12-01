@@ -7,21 +7,22 @@
 <meta property="og:title" content="Rewynd dashboard">
 <meta property="og:description" content="Record, clip, edit, stream and share your games on Windows. Try it right on the page.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0e0f14">
-<title>Dashboard · Rewynd</title>
+<meta name="theme-color" content="#16142b">
+<title>Your Rewynd dashboard</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Your Rewynd dashboard: your Lobby uploads, profile stats, account and app settings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
 /* The signed-in dashboard. Same palette and fonts as the home page (page.html). Static: Supabase JS from a CDN, nothing built. */
 :root {
-  --bg: #0e0f14; --panel: #171922; --panel2: #1f2230; --line: #2a2e3d; --fg: #ecedf3; --dim: #9a9eb2;
-  --accent: #6c7bff; --accent2: #a06bff; --rec: #ff4d5e; --ok: #3ddc97; --warn: #f5b84a;
+  /* same tokens as the home page: night / dusk / rule / chalk / haze; periwinkle for actions, red for record and delete */
+  --bg: #16142b; --panel: #211e3f; --panel2: #2b2752; --line: #37326a; --fg: #f2f0fb; --dim: #a9a4cc;
+  --accent: #8592ff; --accent2: #a06bff; --rec: #ff4a5c; --ok: #3ddc97; --warn: #f5b84a;
   --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --body: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --mono: "Archivo", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -114,6 +115,16 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .tag.prv { background: var(--panel2); color: var(--dim); }
 .tag.wait { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .tag.bad { background: color-mix(in srgb, var(--rec) 16%, transparent); color: #ff9aa6; }
+.modlist { display: grid; gap: 12px; }
+.mod { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 14px; align-items: start; }
+.mod .mthumb { aspect-ratio: 16 / 9; border-radius: 10px; background: #0b0c11 center / cover no-repeat; border: 1px solid var(--line); }
+.mod .mthumb.none { display: grid; place-items: center; color: var(--dim); font: 600 12px var(--mono); }
+.mod .tt { font-weight: 600; overflow-wrap: anywhere; }
+.mod .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.mod .note { color: var(--dim); font-size: 13.5px; margin-bottom: 10px; overflow-wrap: anywhere; }
+.mod .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.chk { display: flex; gap: 10px; align-items: center; margin: 6px 0 4px; color: var(--fg); font-size: 14px; }
+@media (max-width: 560px) { .mod { grid-template-columns: 1fr; } }
 .bio { color: var(--dim); margin-top: 6px; max-width: 70ch; overflow-wrap: anywhere; }
 .bio.empty { font-style: italic; }
 .lvl { padding: 0 26px 24px; display: grid; gap: 8px; }
@@ -267,6 +278,30 @@ footer .mark { width: 20px; height: 20px; }
   .search { min-width: 0; flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ================================================================ site look (same as the home page) */
+h1, h2, h3 { font-weight: 700; line-height: 1.05; letter-spacing: -.015em; }
+body { font-variation-settings: "wdth" 100; }
+.brand { font: 700 21px/1 var(--display); }
+.nav { border-bottom: 0; }
+.gate h1 { font-size: clamp(40px, 6vw, 72px); letter-spacing: -.02em; }
+.eyebrow { font: 600 15px/1.3 var(--body); letter-spacing: 0; text-transform: none; color: var(--dim); }
+.mono { font-family: var(--body); }
+.btn { border-radius: 999px; font-weight: 700; transition: background .15s ease, border-color .15s ease; }
+.btn:hover { transform: none; background: var(--panel2); }
+.btn.go { background: linear-gradient(135deg, #6c7bff, var(--accent2)); color: #fff; box-shadow: none; }
+.btn.go:hover { filter: brightness(1.08); }
+.btn.small { border-radius: 999px; }
+.av { background: var(--accent2) center / cover no-repeat; }
+.tag { font: 600 12.5px/1 var(--body); letter-spacing: 0; text-transform: none; border-radius: 999px; padding: 6px 10px; }
+.seg button.on { background: var(--fg); color: #16142b; }
+.track b { background: linear-gradient(90deg, #6c7bff, var(--accent2)); }
+.thumb { background: var(--panel2); }
+.thumb .len, .clip .nums, .lvl .row b, .quest .row b, .editbio .row span, .mod .mthumb.none { font-family: var(--body); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.banner { background: var(--panel2); }
+.demo-bar { background: var(--panel); }
+kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
+.card { box-shadow: none; }
 </style>
 </head>
 <body>
@@ -277,7 +312,7 @@ footer .mark { width: 20px; height: 20px; }
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Rewynd</a>
     <nav aria-label="Site">
       <a href="./">Home</a>
-      <a href="./#features">Features</a>
+      <a href="./#overlay">Features</a>
       <a href="https://github.com/aadomy21/Rewynd/releases">Release notes</a>
       <a href="terms.html">Terms</a>
     </nav>
@@ -294,8 +329,7 @@ footer .mark { width: 20px; height: 20px; }
   <!-- ======================================================== signed out -->
   <section class="wrap gate" id="gate" hidden>
     <div>
-      <p class="eyebrow">Your dashboard</p>
-      <h1 style="margin-top:14px">Everything you've posted, <em>in one place.</em></h1>
+      <h1>Everything you've posted, in one place.</h1>
       <p class="lede">Sign in with the same Rewynd account you use in the Lobby to see your clips, your stats and your settings, from any browser.</p>
       <ul class="perks">
         <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></i><div><b>Your uploads</b>Every Lobby clip with its views, likes and share link. Rename it, make it public or private, or delete it.</div></li>
@@ -331,6 +365,7 @@ footer .mark { width: 20px; height: 20px; }
       <a href="#progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>Badges &amp; quests</a>
       <a href="#account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Account</a>
       <a href="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>App settings</a>
+      <a href="#moderation" id="navMod" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Moderation</a>
       <a href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Downloads &amp; links</a>
       <hr>
       <a class="ext" href="rewynd://open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open Rewynd</a>
@@ -421,6 +456,13 @@ footer .mark { width: 20px; height: 20px; }
         <div class="card pad" id="setCard"></div>
       </section>
 
+      <!-- moderation (admin only) -->
+      <section class="sec" id="moderation" hidden>
+        <div class="head"><div><h2>Moderation</h2><p id="modSub">Clips the picture check removed, clips hidden by reports, and new people's clips waiting to go out.</p></div>
+          <div class="tools"><button class="btn small ghost" type="button" id="modReload">Refresh</button></div></div>
+        <div class="modlist" id="modList"></div>
+      </section>
+
       <!-- links -->
       <section class="sec" id="links">
         <div class="head"><div><h2>Downloads &amp; links</h2><p>Version <span class="mono">1.6.1</span> for Windows 10 and 11, 64-bit.</p></div></div>
@@ -463,6 +505,15 @@ footer .mark { width: 20px; height: 20px; }
     <h3>Delete this clip?</h3>
     <p class="dim" id="delTxt"></p>
     <div class="row"><button class="btn ghost" value="cancel">Keep it</button><button class="btn danger" value="ok">Delete for good</button></div>
+  </form>
+</dialog>
+<dialog id="dlgBan">
+  <form method="dialog">
+    <h3>Ban <span id="banWho"></span>?</h3>
+    <p class="dim">They can't post clips again, from this account or from any PC they uploaded from.</p>
+    <div class="field"><label for="banWhy">Reason (only admins see it)</label><input class="input" id="banWhy" maxlength="300" placeholder="e.g. posted porn"></div>
+    <label class="chk"><input type="checkbox" id="banDel"> Also delete all of their clips and videos</label>
+    <div class="row"><button class="btn ghost" value="cancel">Cancel</button><button class="btn danger" value="ok">Ban</button></div>
   </form>
 </dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -536,6 +587,7 @@ footer .mark { width: 20px; height: 20px; }
       $("#demoBar").hidden = false;
       me = Sample.user; profile = Sample.profile; clips = Sample.clips; appSet = Sample.settings;
       render({ card: Sample.card, look: Sample.look, badges: Sample.badges, week: Sample.week });
+      if (new URLSearchParams(location.search).has("admin")) loadModeration();
       return;
     }
     const { data: { session } } = await sb.auth.getSession();
@@ -556,9 +608,13 @@ footer .mark { width: 20px; height: 20px; }
       ]);
       if (list.error) throw list.error;
       clips = list.data ?? [];
+      // moderation state of your own clips (18-moderation.sql; missing before it runs, which is fine)
+      const mod = await sb.from("clips").select("id,moderation,moderation_note").eq("owner", me.id);
+      if (!mod.error) for (const m of mod.data ?? []) { const c = clips.find((x) => x.id === m.id); if (c) { c.moderation = m.moderation; c.moderation_note = m.moderation_note; } }
       appSet = sets.error ? { missing: true } : sets.data;
       render({ card, look, badges, week });
       watchSettings();
+      if (profile.is_admin) loadModeration();
     } catch (e) {
       console.error(e);
       show("gate"); gateMsg("Couldn't load your dashboard: " + (e.message || e));
@@ -632,7 +688,11 @@ footer .mark { width: 20px; height: 20px; }
     dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
     play: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-opacity=".5"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg>',
   };
-  const statusTag = (c) => c.status === "ready" ? (c.visibility === "public" ? '<span class="tag pub">Public</span>' : '<span class="tag prv">Private</span>')
+  const MOD_TAG = { review: '<span class="tag wait" title="Only you can see it for now. New accounts get a check before their clips go out.">In review</span>',
+    hidden: '<span class="tag bad" title="Hidden from the Lobby until an admin looks at it">Hidden</span>',
+    removed: '<span class="tag bad" title="Taken down by the automatic check">Removed</span>' };
+  const statusTag = (c) => MOD_TAG[c.moderation] ?? statusTagPlain(c);
+  const statusTagPlain = (c) => c.status === "ready" ? (c.visibility === "public" ? '<span class="tag pub">Public</span>' : '<span class="tag prv">Private</span>')
     : c.status === "failed" ? '<span class="tag bad">Upload failed</span>' : `<span class="tag wait">${c.status === "waiting" ? "Waiting" : c.status === "uploading" ? "Uploading" : "Processing"}</span>`;
 
   function renderClips() {
@@ -642,7 +702,7 @@ footer .mark { width: 20px; height: 20px; }
     const by = { new: (a, b) => new Date(b.created_at) - new Date(a.created_at), old: (a, b) => new Date(a.created_at) - new Date(b.created_at), views: (a, b) => b.view_count - a.view_count, likes: (a, b) => b.like_count - a.like_count }[sort];
     list.sort(by);
     const pub = clips.filter((c) => c.visibility === "public").length;
-    $("#upSub").textContent = clips.length ? `${clips.length} clip${clips.length === 1 ? "" : "s"} · ${pub} public · ${clips.length - pub} private` : "Your Lobby clips.";
+    $("#upSub").textContent = clips.length ? `${clips.length} clip${clips.length === 1 ? "" : "s"}: ${pub} public, ${clips.length - pub} private` : "Your Lobby clips.";
     if (!clips.length) {
       $("#clips").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>No uploads yet</b>Save a clip in Rewynd, then click "Post to Lobby". It shows up here with its views and likes.<a class="btn small" href="rewynd://open">Open Rewynd</a></div>`;
       return;
@@ -740,6 +800,76 @@ footer .mark { width: 20px; height: 20px; }
         if (error || data?.error) { toast("Couldn't delete: " + (data?.error || error.message), true); return; }
       }
       clips = clips.filter((x) => x !== c); renderClips(); renderTiles({}); toast("Clip deleted");
+    };
+    d.returnValue = ""; d.showModal();
+  }
+
+  // ------------------------------------------------------------------ moderation (admins only; the server checks again)
+  let modRows = [];
+  const MOD_SAMPLE = [
+    { id: "m1", owner: "u1", owner_name: "newguy_44", title: "insane flick", game: "Valorant", visibility: "public", status: "failed", moderation: "removed", moderation_note: "Removed by the picture check: sexual content (0.93)", scan_state: "flagged", youtube_id: null, created_at: new Date(Date.now() - 3600e3).toISOString(), reports: 0, owner_banned: false },
+    { id: "m2", owner: "u2", owner_name: "tryhard", title: "1v3 on Mirage", game: "Counter-Strike 2", visibility: "public", status: "ready", moderation: "hidden", moderation_note: "Hidden automatically: 3 reports", scan_state: "passed", youtube_id: null, created_at: new Date(Date.now() - 7200e3).toISOString(), reports: 3, owner_banned: false },
+    { id: "m3", owner: "u3", owner_name: "user_1a2b3c4d", title: "first clip!!", game: "Roblox", visibility: "public", status: "ready", moderation: "review", moderation_note: "", scan_state: "passed", youtube_id: null, created_at: new Date(Date.now() - 600e3).toISOString(), reports: 0, owner_banned: false },
+  ];
+  async function loadModeration() {
+    $("#navMod").hidden = false; $("#moderation").hidden = false;
+    try { modRows = DEMO ? MOD_SAMPLE.slice() : (await rpc("admin_review_list")) ?? []; }
+    catch (e) { $("#modList").innerHTML = `<div class="card pad dim">Couldn't load: ${esc(e.message || e)}. Has <span class="mono">18-moderation.sql</span> been run?</div>`; return; }
+    renderModeration();
+  }
+  function renderModeration() {
+    const n = modRows.length;
+    $("#modSub").textContent = n ? `${n} clip${n === 1 ? "" : "s"} to look at.` : "Nothing to look at right now.";
+    const scan = { passed: "Check passed", flagged: "Check flagged it", skipped: "Not checked", scanning: "Checking", none: "Not checked yet" };
+    $("#modList").innerHTML = modRows.map((r) => {
+      const thumb = r.youtube_id ? `<div class="mthumb" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(r.youtube_id)}/mqdefault.jpg')"></div>` : `<div class="mthumb none">no video</div>`;
+      const tag = r.moderation === "review" ? '<span class="tag wait">In review</span>' : r.moderation === "hidden" ? '<span class="tag bad">Hidden</span>' : '<span class="tag bad">Removed</span>';
+      return `<article class="card mod" data-id="${esc(r.id)}">${thumb}<div>
+        <div class="tt">${esc(r.title)}</div>
+        <div class="tags">${tag}<span class="tag">@${esc(r.owner_name)}</span>${r.owner_banned ? '<span class="tag bad">Banned</span>' : ""}<span class="tag">${esc(scan[r.scan_state] ?? r.scan_state)}</span>${r.reports ? `<span class="tag wait">${r.reports} report${r.reports === 1 ? "" : "s"}</span>` : ""}<span class="tag">${esc(ago(r.created_at))}</span></div>
+        ${r.moderation_note ? `<div class="note">${esc(r.moderation_note)}</div>` : ""}
+        <div class="acts">
+          ${r.moderation !== "removed" ? `<button class="btn small go" type="button" data-m="approve">Approve</button>` : `<button class="btn small" type="button" data-m="seen">Mark as seen</button>`}
+          ${r.moderation === "review" ? `<button class="btn small" type="button" data-m="hide">Hide</button>` : ""}
+          ${r.moderation !== "removed" ? `<button class="btn small danger" type="button" data-m="delete">Delete clip</button>` : ""}
+          ${r.owner_banned ? "" : `<button class="btn small danger" type="button" data-m="ban">Ban @${esc(r.owner_name)}</button>`}
+        </div></div></article>`;
+    }).join("") || `<div class="card pad dim">All clear.</div>`;
+  }
+  $("#modReload").addEventListener("click", loadModeration);
+  $("#modList").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-m]"); if (!b) return;
+    const r = modRows.find((x) => x.id === b.closest(".mod").dataset.id); if (!r) return;
+    const act = b.dataset.m;
+    if (act === "ban") { banUser(r); return; }
+    if (act === "delete" && !confirm(`Delete "${r.title}" and its video for good?`)) return;
+    b.disabled = true;
+    try {
+      if (!DEMO) {
+        if (act === "delete") {
+          const { data, error } = await sb.functions.invoke("youtube", { body: { action: "delete", clip_id: r.id } });
+          if (error || data?.error) throw new Error(data?.error || error.message);
+        } else await rpc("admin_moderate", { c: r.id, act });
+      }
+      modRows = modRows.filter((x) => x !== r); renderModeration();
+      toast({ approve: "Approved: it's in the Lobby now", hide: "Hidden", seen: "Marked as seen", delete: "Clip deleted" }[act]);
+    } catch (err) { b.disabled = false; toast("Couldn't do that: " + (err.message || err), true); }
+  });
+  function banUser(r) {
+    const d = $("#dlgBan");
+    $("#banWho").textContent = "@" + r.owner_name; $("#banWhy").value = r.moderation_note || ""; $("#banDel").checked = r.moderation === "removed";
+    d.onclose = async () => {
+      if (d.returnValue !== "ok") return;
+      try {
+        let res = { devices: 0, removed: 0 };
+        if (!DEMO) {
+          const { data, error } = await sb.functions.invoke("youtube", { body: { action: "ban", user_id: r.owner, reason: $("#banWhy").value.trim(), devices: true, delete_clips: $("#banDel").checked } });
+          if (error || data?.error) throw new Error(data?.error || error.message);
+          res = data;
+        }
+        modRows = modRows.filter((x) => x.owner !== r.owner); renderModeration();
+        toast(`@${r.owner_name} is banned` + (res.devices ? `, with ${res.devices} PC${res.devices === 1 ? "" : "s"}` : "") + (res.removed ? `, ${res.removed} clip${res.removed === 1 ? "" : "s"} deleted` : ""));
+      } catch (err) { toast("Couldn't ban: " + (err.message || err), true); }
     };
     d.returnValue = ""; d.showModal();
   }

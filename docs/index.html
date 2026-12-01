@@ -7,75 +7,210 @@
 <meta property="og:title" content="Rewynd">
 <meta property="og:description" content="Record, clip, edit, stream and share your games on Windows. Try it right on the page.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0e0f14">
-<title>Rewynd</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Rewynd records, clips, edits and streams your games on Windows, and stays light on your PC. Try it right on this page.">
+<meta name="theme-color" content="#16142b">
+<title>Rewynd: instant replay and game recording for Windows</title>
+<meta name="description" content="Rewynd keeps the last minutes of your game so you can save a clip after it happens. Record, trim, share and stream on Windows, light on your PC. Try it right on this page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
-/* Layout: a playable demo up top (a little game with the real Rewynd overlay on it), then a reading column with full-width bands.
-   One dark look on purpose: it's the app's own palette. The theme picker in the demo swaps --accent / --accent2 for the whole page. */
+/* Rewynd website. Headlines in Chakra Petch (the brand's display face), reading text in Archivo.
+   Colours have jobs: the app's accent gradient = buttons and the "Clip it." line, violet = the replay buffer,
+   red = only the "now" mark (it's the recording colour), periwinkle = links and focus.
+   The playable demo keeps the app's own look (its tokens are set on .demo), so it shows the real overlay. */
 :root {
-  --bg: #0e0f14;
-  --panel: #171922;
-  --panel2: #1f2230;
-  --line: #2a2e3d;
-  --fg: #ecedf3;
-  --dim: #9a9eb2;
+  --night: #16142b;
+  --dusk: #211e3f;
+  --dusk2: #2b2752;
+  --rule: #37326a;
+  --chalk: #f2f0fb;
+  --haze: #a9a4cc;
+  --peri: #8592ff;
+  --violet: #a06bff;
+  --red: #ff4a5c;
+  --sans: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --wrap: 1240px;
+  /* the app's accent: the demo's theme picker changes these two */
   --accent: #6c7bff;
   --accent2: #a06bff;
-  --rec: #ff4d5e;
-  --ok: #3ddc97;
-  --warn: #f5b84a;
-  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --wrap: 1180px;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
+html { background: var(--night); scroll-padding-top: 76px; }
+body { margin: 0; background: var(--night); color: var(--chalk); font: 400 17px/1.55 var(--sans); font-variation-settings: "wdth" 100; -webkit-font-smoothing: antialiased; }
+a { color: var(--peri); text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3, h4 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-p { margin: 0; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-.key { display: inline-flex; align-items: center; gap: 3px; font: 700 0.82em/1 var(--mono); color: var(--fg); white-space: nowrap; }
-.key kbd, kbd.k { font: 700 0.82em/1 var(--mono); padding: 0.38em 0.55em 0.3em; border-radius: 7px; background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 3px; color: var(--fg); }
-.key kbd { font-size: 1em; }
+:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; border-radius: 4px; }
+p, figure { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+.mark { width: 26px; height: 26px; display: inline-block; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='rw-g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236C7BFF'/%3E%3Cstop offset='.55' stop-color='%23A06BFF'/%3E%3Cstop offset='1' stop-color='%23FF5FA8'/%3E%3C/linearGradient%3E%3ClinearGradient id='rw-l' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='232' fill='url%28%23rw-g%29'/%3E%3Crect width='1024' height='563' rx='232' fill='url%28%23rw-l%29'/%3E%3Cpath d='M512 284A258 258 0 1 1 288.6 413' fill='none' stroke='%23fff' stroke-width='92' stroke-linecap='round'/%3E%3Cpath d='M400 284L542 184L542 384Z' fill='%23fff' stroke='%23fff' stroke-width='30' stroke-linejoin='round'/%3E%3Cpath d='M456 430L456 654L640 542Z' fill='%23fff' stroke='%23fff' stroke-width='40' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 
-/* ---- top navigation */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 29; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
-.nav .wrap { display: flex; align-items: center; gap: 28px; height: 62px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px/1 var(--display); letter-spacing: 0.01em; }
-.mark { width: 28px; height: 28px; display: inline-block; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='rw-g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236C7BFF'/%3E%3Cstop offset='.55' stop-color='%23A06BFF'/%3E%3Cstop offset='1' stop-color='%23FF5FA8'/%3E%3C/linearGradient%3E%3ClinearGradient id='rw-l' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='232' fill='url%28%23rw-g%29'/%3E%3Crect width='1024' height='563' rx='232' fill='url%28%23rw-l%29'/%3E%3Cpath d='M512 284A258 258 0 1 1 288.6 413' fill='none' stroke='%23fff' stroke-width='92' stroke-linecap='round'/%3E%3Cpath d='M400 284L542 184L542 384Z' fill='%23fff' stroke='%23fff' stroke-width='30' stroke-linejoin='round'/%3E%3Cpath d='M456 430L456 654L640 542Z' fill='%23fff' stroke='%23fff' stroke-width='40' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.nav nav { display: flex; gap: 22px; margin-left: auto; }
-.nav nav a { text-decoration: none; color: var(--dim); font-weight: 500; font-size: 15px; }
-.nav nav a:hover { color: var(--fg); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font: 600 16px/1 var(--body); padding: 14px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--fg); cursor: pointer; transition: transform .15s ease, background .15s ease; }
-.btn:hover { transform: translateY(-1px); background: #272b3b; }
-.btn.go { border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 8px 28px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
-.btn.go:hover { filter: brightness(1.08); }
-.btn.small { padding: 10px 14px; font-size: 14px; }
-.btn svg { width: 18px; height: 18px; flex: none; }
+/* keys, as on a keyboard */
+.keys-inline { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; vertical-align: baseline; }
+kbd { display: inline-block; min-width: 1.9em; padding: .28em .5em .22em; border-radius: 6px; background: var(--dusk2); border: 1px solid var(--rule); border-bottom-width: 3px; font: 600 .78em/1 var(--sans); font-variation-settings: "wdth" 110; text-align: center; color: var(--chalk); }
 
-/* ---- hero */
-.hero { padding-block: 56px 24px; }
-.hero-text { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: end; }
-.hero h1 { font-size: clamp(44px, 7vw, 88px); font-weight: 700; letter-spacing: -0.02em; }
-.hero h1 em { font-style: normal; background: linear-gradient(120deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero .lede { color: var(--dim); font-size: 19px; max-width: 36ch; }
-.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero .fine { margin-top: 14px; color: var(--dim); font-size: 14px; }
+/* buttons: the red one saves (downloads); the quiet one goes somewhere */
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 22px 14px; border-radius: 999px; text-decoration: none; font: 700 16px/1 var(--sans); font-variation-settings: "wdth" 100; color: var(--chalk); border: 1px solid var(--rule); background: transparent; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.btn:hover { background: var(--dusk); border-color: #4a4490; }
+.btn.save { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+.btn.save:hover { filter: brightness(1.08); }
+.btn.save svg { width: 18px; height: 18px; flex: none; }
+.btn.small { padding: 11px 16px 10px; font-size: 14.5px; }
 
-/* ================================================================ the demo */
+/* ---- header */
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--night) 90%, transparent); backdrop-filter: blur(10px); }
+.top .wrap { display: flex; align-items: center; gap: 26px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--chalk); text-decoration: none; font: 700 21px/1 var(--display); font-variation-settings: "wdth" 80; }
+.top nav { display: flex; gap: 24px; margin-left: auto; }
+.top nav a { color: var(--haze); text-decoration: none; font-size: 15px; font-weight: 500; }
+.top nav a:hover { color: var(--chalk); }
+
+/* ---- hero: the headline, then the game you can play */
+.hero { padding-block: clamp(36px, 6vw, 72px) 0; }
+.hero h1 { font-size: clamp(44px, 9.4vw, 128px); line-height: .98; letter-spacing: -.02em; overflow-x: clip; padding-bottom: .06em; }
+.hero h1 .ln { display: block; }
+.hero h1 .wd { display: inline-block; }
+/* the gradient runs across "Clip it." as one line: each word carries its half of it */
+.hero h1 .clip .wd { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 .clip .wd:first-child { background-image: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 50%, var(--accent2))); }
+.hero h1 .clip .wd:last-child { background-image: linear-gradient(120deg, color-mix(in srgb, var(--accent) 50%, var(--accent2)), var(--accent2)); }
+.hero-row { margin-top: 30px; }
+.hero .lede { font-size: 21px; line-height: 1.45; color: var(--haze); max-width: 44ch; }
+.hero .lede strong { color: var(--chalk); font-weight: 600; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 28px; }
+.hero .fine { color: var(--haze); font-size: 15px; max-width: 22ch; line-height: 1.35; }
+.demo-wrap { margin-top: 36px; }
+
+/* the one orchestrated moment, told as a beat and one word at a time: "That", "was", "sick." settle in
+   (the play happened and it's gone)... then "Clip" and "it." punch in, like pressing save */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .wd { animation: word .5s cubic-bezier(.2, .9, .1, 1) both; }
+  .hero h1 .ln:first-child .wd:nth-child(2) { animation-delay: .14s; }
+  .hero h1 .ln:first-child .wd:nth-child(3) { animation-delay: .28s; }
+  .hero h1 .clip .wd { animation: clipit .4s cubic-bezier(.2, 1.4, .4, 1) .8s both; transform-origin: left center; }
+  .hero h1 .clip .wd:nth-child(2) { animation-delay: .94s; }
+  @keyframes word {
+    0% { opacity: 0; transform: translateY(.18em); filter: blur(6px); }
+    100% { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes clipit {
+    0% { opacity: 0; transform: scale(1.25); filter: blur(4px); }
+    60% { opacity: 1; filter: blur(0); }
+    100% { transform: none; }
+  }
+}
+
+/* ---- sections */
+.sec { padding-block: clamp(72px, 10vw, 128px) 0; }
+.sec h2 { font-size: clamp(36px, 5vw, 64px); max-width: 18ch; }
+.sec .intro { margin-top: 20px; font-size: 19px; color: var(--haze); max-width: 58ch; }
+.sec .intro strong { color: var(--chalk); font-weight: 600; }
+
+/* instant replay: the tape */
+.tape { margin-top: 48px; padding: 26px 26px 22px; background: var(--dusk); border-radius: 22px; }
+.reel { position: relative; height: 92px; border-radius: 10px; overflow: hidden; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 10px), #191636; }
+.reel .kept { position: absolute; inset: 0 0 0 0; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--violet) 55%, transparent) 0 2px, color-mix(in srgb, var(--violet) 16%, transparent) 2px 10px); }
+.reel .fade { position: absolute; inset: 0 auto 0 0; width: 18%; background: linear-gradient(90deg, #191636, transparent); }
+.reel .cut { position: absolute; top: 10px; bottom: 10px; right: 12px; width: 13%; border: 3px solid var(--chalk); border-radius: 8px; background: rgba(255,255,255,.08); }
+.reel .cut::before, .reel .cut::after { content: ""; position: absolute; top: 50%; width: 5px; height: 26px; margin-top: -13px; border-radius: 3px; background: var(--chalk); }
+.reel .cut::before { left: -4px; } .reel .cut::after { right: -4px; }
+.reel .now { position: absolute; top: 0; bottom: 0; right: 0; width: 4px; background: var(--red); }
+.ticks { display: flex; justify-content: space-between; margin-top: 12px; color: var(--haze); font-size: 14px; font-variant-numeric: tabular-nums; }
+.ticks b { color: var(--red); font-weight: 700; }
+.tape .legend { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; color: var(--haze); font-size: 15px; }
+.tape .legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: 9px; vertical-align: -1px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 52px; }
+.ways h3 { font-size: 24px; margin-bottom: 10px; }
+.ways p { color: var(--haze); }
+
+/* everything in the overlay: group names stay put while their list scrolls by */
+.groups { margin-top: 64px; }
+.group { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 24px 56px; padding-block: 44px; }
+.group + .group { border-top: 1px solid var(--rule); }
+.group header { position: sticky; top: 96px; align-self: start; }
+.group h3 { font-size: clamp(36px, 4vw, 52px); }
+.group header p { margin-top: 12px; color: var(--haze); font-size: 17px; max-width: 26ch; }
+.try { margin-top: 18px; padding: 0; border: 0; background: none; color: var(--peri); font-weight: 600; font-size: 16px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.try:hover { color: var(--chalk); }
+.group dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; align-content: start; }
+.group dt { font-weight: 700; font-size: 18px; }
+.group dd { margin: 4px 0 0; color: var(--haze); }
+
+/* light on your PC: real numbers, then the before/after chart */
+.light { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: start; margin-top: 36px; }
+.light .says { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; font-weight: 500; max-width: 26ch; }
+.light .says strong { font-weight: 800; }
+.light .more { margin-top: 22px; color: var(--haze); max-width: 46ch; }
+.chart { background: var(--dusk); border-radius: 22px; padding: 28px; }
+.chart h3 { font-size: 24px; }
+.chart .sub { color: var(--haze); font-size: 15px; margin-top: 6px; }
+.bars { display: grid; gap: 22px; margin-top: 26px; }
+.bar .bl { display: flex; justify-content: space-between; gap: 12px; font-size: 15.5px; }
+.bar .bl b { font-weight: 700; color: var(--chalk); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar .row { display: grid; grid-template-columns: minmax(0, 1fr) 72px; align-items: center; gap: 12px; margin-top: 7px; font-size: 13.5px; color: var(--haze); font-variant-numeric: tabular-nums; }
+.bar .row + .row { margin-top: 5px; }
+.bar .row i { display: block; height: 10px; border-radius: 5px; }
+.bar .was i { background: #4a4578; }
+.bar .now i { background: var(--chalk); }
+.chart .key { display: flex; gap: 22px; margin-top: 22px; color: var(--haze); font-size: 14px; }
+.chart .key i { display: inline-block; width: 22px; height: 10px; border-radius: 5px; margin-right: 8px; }
+
+/* hotkeys */
+.hk { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.hk div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 15px; border-bottom: 1px solid var(--rule); }
+.hk kbd { font-size: 15px; }
+
+/* install: a real sequence, so it's numbered */
+.install { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; margin-top: 44px; }
+.install ol { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 30px; }
+.install li { counter-increment: s; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; }
+.install li::before { content: counter(s); font: 700 46px/.9 var(--display); color: var(--accent2); }
+.install li h3 { font-size: 24px; margin-bottom: 8px; }
+.install li p { color: var(--haze); }
+.facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; align-content: start; background: var(--dusk); border-radius: 22px; padding: 28px; }
+.facts dt { color: var(--haze); }
+.facts dd { margin: 0; }
+
+/* last word */
+.closer { padding-block: clamp(96px, 13vw, 168px) clamp(72px, 9vw, 112px); }
+.closer h2 { font-size: clamp(40px, 7vw, 96px); max-width: 14ch; }
+.closer .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+footer { border-top: 1px solid var(--rule); padding-block: 30px 40px; color: var(--haze); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+footer .brand { font-size: 18px; margin-right: auto; }
+footer a { color: var(--haze); }
+footer a:hover { color: var(--chalk); }
+
+@media (max-width: 960px) {
+  .top nav { display: none; }
+  .top .btn { margin-left: auto; }
+  .hero-row, .light, .install { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .group { grid-template-columns: minmax(0, 1fr); padding-block: 36px; }
+  .group header { position: static; }
+  .ways { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .hero .lede { font-size: 18px; }
+  .group dl, .hk { grid-template-columns: minmax(0, 1fr); }
+  .tape, .chart, .facts { padding: 20px; border-radius: 18px; }
+  .ticks span:nth-child(even) { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ================================================================ the demo: the app's own look (UiKit / Skins tokens) */
+.demo { --bg: #111217; --panel: #1a1c23; --panel2: #262933; --line: #2e313c; --fg: #eceef5; --dim: #8e94a6;
+  --rec: #f43f5e; --ok: #34d399; --warn: #fbbf24;
+  --display: "Segoe UI Semibold", "Segoe UI", system-ui, sans-serif; --body: "Segoe UI", system-ui, sans-serif; --mono: "Segoe UI", system-ui, sans-serif;
+  font: 400 15px/1.45 var(--body); color: var(--fg); }
+.demo h3, .demo h4 { font-family: var(--display); font-weight: 600; font-variation-settings: normal; line-height: 1.2; letter-spacing: 0; }
+.demo kbd, .demo kbd.k { font: 700 .82em/1 var(--body); padding: .38em .55em .3em; border-radius: 7px; background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 3px; color: var(--fg); min-width: 0; }
 .demo { margin-top: 40px; container: demo / inline-size; }
 .stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #07080d; box-shadow: 0 40px 120px -40px #000, 0 0 0 1px #000; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 .stage canvas.game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
@@ -264,134 +399,36 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .toasts { left: 10px; right: 10px; bottom: 10px; width: auto; }
 }
 
-/* ---- sections below the demo */
-.band { border-top: 1px solid var(--line); }
-.section { padding-block: 88px; }
-.section h2 { font-size: clamp(32px, 4.4vw, 52px); }
-.section .intro { color: var(--dim); max-width: 60ch; margin-top: 16px; font-size: 18px; }
-.buffer { margin-top: 44px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-.tlbar { position: relative; height: 64px; border-radius: 10px; background: repeating-linear-gradient(90deg, #232636 0 2px, transparent 2px 100%) 0 0 / calc(100% / 30) 100%, #1a1d29; overflow: hidden; }
-.tlbar .kept { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 6%, transparent), color-mix(in srgb, var(--accent) 26%, transparent)); }
-.tlbar .trim { position: absolute; top: 4px; bottom: 4px; right: 6px; width: 10%; border-radius: 6px; border: 2px solid var(--accent2); background: color-mix(in srgb, var(--accent2) 40%, transparent); }
-.tlbar .now { position: absolute; top: 0; bottom: 0; right: 0; width: 3px; background: var(--rec); }
-.tl-labels { display: flex; justify-content: space-between; margin-top: 10px; font: 500 13px/1 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
-.tl-labels .hl { color: var(--fg); }
-.tl-key { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; color: var(--dim); }
-.tl-key i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
-.tl-key .k1 { background: color-mix(in srgb, var(--accent) 26%, transparent); } .tl-key .k2 { background: color-mix(in srgb, var(--accent2) 40%, transparent); border: 1px solid var(--accent2); }
-.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
-.steps3 h3 { font-size: 20px; margin-bottom: 6px; }
-.steps3 p { color: var(--dim); font-size: 16px; }
-
-.groups { margin-top: 52px; display: grid; }
-.group { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 40px; padding-block: 34px; border-top: 1px solid var(--line); }
-.group h3 { font-size: 28px; }
-.group h3 small { display: block; margin-top: 10px; font: 500 15px/1.5 var(--body); color: var(--dim); letter-spacing: 0; }
-.try { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; font-size: 14px; cursor: pointer; }
-.try:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
-.group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
-.group li { min-width: 0; color: var(--dim); font-size: 16px; }
-.group li b { display: block; color: var(--fg); font-weight: 600; margin-bottom: 2px; }
-
-.light { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
-.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 36px; }
-.fig { background: var(--panel); padding: 22px; }
-.fig .v { font: 700 clamp(30px, 3.6vw, 42px)/1 var(--display); font-variant-numeric: tabular-nums; }
-.fig .v small { font-size: .5em; color: var(--dim); margin-left: 4px; }
-.fig .l { color: var(--dim); font-size: 14px; margin-top: 8px; }
-.cmp { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-.cmp h3 { font-size: 18px; font-family: var(--body); font-weight: 600; }
-.cmp .sub { color: var(--dim); font-size: 14px; margin-top: 4px; }
-.bars { display: grid; gap: 18px; margin-top: 22px; }
-.bar .top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
-.bar .top span:last-child { font: 700 14px/1.6 var(--mono); color: var(--ok); white-space: nowrap; }
-.bar .track { margin-top: 8px; display: grid; gap: 5px; }
-.bar .track div { height: 8px; border-radius: 4px; }
-.bar .was { background: #3a3e52; }
-.bar .now { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
-.bar .nums { display: flex; justify-content: space-between; margin-top: 6px; font: 500 12px/1 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
-.legend { display: flex; gap: 16px; margin-top: 18px; font-size: 13px; color: var(--dim); }
-.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
-
-.keys { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
-.keys div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 13px; border-bottom: 1px solid var(--line); font-size: 16px; }
-
-.install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
-.install ol { list-style: none; counter-reset: s; margin: 32px 0 0; padding: 0; display: grid; gap: 22px; }
-.install li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
-.install li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 15px/1 var(--mono); background: var(--panel2); border: 1px solid var(--line); }
-.install li b { display: block; font-weight: 600; }
-.install li p { color: var(--dim); font-size: 16px; }
-.reqs { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: grid; gap: 16px; align-content: start; }
-.reqs div { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.reqs div:last-of-type { border-bottom: 0; padding-bottom: 0; }
-.reqs div span:first-child { color: var(--dim); }
-.reqs div span:last-child { text-align: right; }
-
-.closer { padding-block: 96px; background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent2) 22%, transparent), transparent 60%), radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), var(--bg); border-top: 1px solid var(--line); }
-.closer h2 { font-size: clamp(36px, 5.6vw, 68px); max-width: 16ch; }
-.closer .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--dim); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-footer a { color: var(--dim); }
-footer .brand { font-size: 16px; color: var(--fg); margin-right: auto; }
-footer .mark { width: 20px; height: 20px; }
-
-@media (max-width: 900px) {
-  .hero-text, .light, .install { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .group { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .steps3 { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .nav nav { display: none; }
-  .nav nav + .btn { margin-left: auto; }
-}
-@media (max-width: 600px) {
-  body { font-size: 16px; }
-  .hero { padding-block: 40px 16px; }
-  .section { padding-block: 64px; }
-  .group ul, .keys, .figs { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
+.stage { border-radius: 16px; border: 0; box-shadow: 0 0 0 1px var(--rule), 0 50px 120px -50px #000; }
 </style>
 </head>
 <body>
 
-<header class="nav">
+<header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Rewynd</a>
     <nav aria-label="Sections">
-      <a href="#demo">Try it</a>
-      <a href="#how">Instant replay</a>
-      <a href="#features">Features</a>
+      <a href="#replay">Instant replay</a>
+      <a href="#overlay">What's in it</a>
       <a href="#light">Light on your PC</a>
-      <a href="#install">Install</a>
-      <a href="https://github.com/aadomy21/Rewynd/releases">Release notes</a>
+      <a href="dashboard.html">Dashboard</a>
     </nav>
-    <a class="btn small" href="dashboard.html">Dashboard</a>
-    <a class="btn go small" href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe">Download</a>
+    <a class="btn save small" href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="hero-text">
-        <h1>That was sick.<br><em>Clip it.</em></h1>
-        <div>
-          <p class="lede">Rewynd keeps the last moments of your game. Press <span class="key"><kbd>Alt</kbd>+<kbd>C</kbd></span> and they're saved, ready to trim, share with friends or post. Try it below: the game is live.</p>
-          <div class="cta">
-            <a class="btn go" href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Download for Windows
-            </a>
-            <a class="btn" href="https://github.com/aadomy21/Rewynd#readme">Watch the demo video</a>
-          </div>
-          <p class="fine">Free · Windows 10 and 11, 64-bit · Version 1.6.1</p>
+      <h1><span class="ln"><span class="wd">That</span> <span class="wd">was</span> <span class="wd">sick.</span></span><span class="ln clip"><span class="wd">Clip</span> <span class="wd">it.</span></span></h1>
+      <div class="hero-row">
+        <p class="lede">Rewynd keeps the last few minutes of your game, so you can save a clip <strong>after</strong> the play happens. Press <span class="keys-inline"><kbd>Alt</kbd>+<kbd>C</kbd></span>, trim it, send it to your friends. Try it below: the game is running.</p>
+        <div class="cta">
+          <a class="btn save" href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
+          <p class="fine">Free. Windows 10 and 11, 64-bit. Version 2.0.</p>
         </div>
       </div>
-
-      <!-- ================================================= the playable demo -->
+      <div class="demo-wrap">
       <div class="demo" id="demo">
         <div class="stage" id="stage" aria-label="A small game running with Rewynd on top. Save clips, open the overlay and use the widgets.">
           <canvas class="game" id="game" aria-hidden="true"></canvas>
@@ -526,155 +563,163 @@ footer .mark { width: 20px; height: 20px; }
           <p class="say">Click the game to shoot. On this page the keys are C and Z; in the app they're Alt+C and Alt+Z.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="band" id="how">
-    <div class="wrap section">
-      <p class="eyebrow">Instant replay</p>
-      <h2 style="margin-top:14px">It's already recording. You decide what to keep.</h2>
-      <p class="intro">While you play, Rewynd quietly keeps the last 5 minutes and lets older footage go, so nothing piles up on your drive. When something happens, you save it after the fact, then trim it to the moment. The demo above does the same with 8 seconds.</p>
-      <div class="buffer">
-        <div class="tlbar" role="img" aria-label="The last five minutes are kept and saved; you trim the clip to the best 30 seconds">
-          <div class="kept"></div><div class="trim"></div><div class="now"></div>
-        </div>
-        <div class="tl-labels"><span>−5:00</span><span>−4:00</span><span>−3:00</span><span>−2:00</span><span>−1:00</span><span class="hl">now</span></div>
-        <p class="tl-key"><span><i class="k1"></i>Kept, and saved when you press Alt+C</span><span><i class="k2"></i>Trimmed to the moment</span></p>
-      </div>
-      <div class="steps3">
-        <div><h3>Press Alt+C</h3><p>Or press View + RB on a controller, or just say "clip that".</p></div>
-        <div><h3>Or let it notice</h3><p>Auto clips catch big moments on their own, plus kills, aces and wins in League of Legends and CS2.</p></div>
-        <div><h3>Trim right there</h3><p>The pop-up lets you cut it down instantly, with no quality lost, then share it.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="features">
-    <div class="wrap section">
-      <p class="eyebrow">Everything in one overlay</p>
-      <h2 style="margin-top:14px">Record, edit, share, stream, talk.</h2>
-      <p class="intro">Press <span class="key"><kbd>Alt</kbd>+<kbd>Z</kbd></span> over any game and it's all there, in widgets you can move, resize and snap together.</p>
+  <section class="sec" id="replay">
+    <div class="wrap">
+      <h2>It's already recording. You choose what to keep.</h2>
+      <p class="intro">While you play, Rewynd holds on to the last 5 minutes and lets older footage go, so nothing piles up on your drive. When something happens, you save it, then cut it down to the moment.</p>
+      <figure class="tape" aria-label="The last 5 minutes are kept. Pressing Alt+C saves them; then you trim to the moment.">
+        <div class="reel"><div class="kept"></div><div class="fade"></div><div class="cut"></div><div class="now"></div></div>
+        <div class="ticks" aria-hidden="true"><span>5:00 ago</span><span>4:00</span><span>3:00</span><span>2:00</span><span>1:00</span><b>Now</b></div>
+        <figcaption class="legend">
+          <span><i style="background:color-mix(in srgb, var(--violet) 45%, transparent)"></i>Kept in memory, saved when you press <span class="keys-inline"><kbd>Alt</kbd>+<kbd>C</kbd></span></span>
+          <span><i style="border:3px solid var(--chalk)"></i>What you keep after trimming</span>
+        </figcaption>
+      </figure>
+      <div class="ways">
+        <div><h3>Press a key</h3><p><span class="keys-inline"><kbd>Alt</kbd>+<kbd>C</kbd></span> on the keyboard, View + RB on a controller, or just say "clip that".</p></div>
+        <div><h3>Or let it notice</h3><p>Auto clips catch big moments by themselves, plus kills, aces and wins in League of Legends and CS2.</p></div>
+        <div><h3>Trim on the spot</h3><p>The pop-up lets you cut the clip down right away, with no quality lost, and share it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="overlay">
+    <div class="wrap">
+      <h2>One key opens everything.</h2>
+      <p class="intro">Press <span class="keys-inline"><kbd>Alt</kbd>+<kbd>Z</kbd></span> over any game. Recording, editing, sharing, streaming and voice are all there, in widgets you can move, resize and snap together.</p>
       <div class="groups">
         <div class="group">
-          <div><h3>Capture<small>Full screen, one app, or an area you drag.</small></h3><button type="button" class="try" data-try="capture">Try Capture in the demo ↑</button></div>
-          <ul>
-            <li><b>Up to 4K, or up to 144 fps</b>Your PC's sound as one clean stream, and your mic on its own track.</li>
-            <li><b>Screenshots</b>Of the whole screen or an area, copied so you can paste them anywhere.</li>
-            <li><b>Facecam</b>In a corner of your recordings, with mic noise removal for fans and hum.</li>
-            <li><b>Game detection</b>Instant replay starts when a game opens, and you get a recap when it closes.</li>
-          </ul>
+          <header><h3>Capture</h3><p>Full screen, one app, or an area you drag.</p><button class="try" type="button" data-try="capture">Open Capture in the demo</button></header>
+          <dl>
+            <div><dt>Up to 4K or 144 fps</dt><dd>Your PC's sound as one clean track and your mic on its own.</dd></div>
+            <div><dt>AV1 recording</dt><dd>On newer graphics cards, clips about a third smaller at the same quality.</dd></div>
+            <div><dt>Screenshots</dt><dd>The whole screen or an area, copied so you can paste it anywhere.</dd></div>
+            <div><dt>Facecam</dt><dd>In a corner of your recordings, with mic noise removal for fans and hum.</dd></div>
+            <div><dt>Game detection</dt><dd>Instant replay starts when a game opens, and you get a recap when it closes.</dd></div>
+          </dl>
         </div>
         <div class="group">
-          <div><h3>Edit<small>Quick fixes or a full studio.</small></h3><button type="button" class="try" data-try="edit">Trim a clip in the demo ↑</button></div>
-          <ul>
-            <li><b>Editor and Studio</b>Trim, crop, text, auto captions, music, stickers, keyframes and GIFs.</li>
-            <li><b>Make it vertical</b>For TikTok, Shorts and Reels, with your facecam in a box on top.</li>
-            <li><b>Bring your Medal clips</b>With their titles, games and dates, or straight from a Medal share link.</li>
-            <li><b>Montages</b>Cut to the beat of your song, plus automatic session recaps and meme captions.</li>
-          </ul>
+          <header><h3>Edit</h3><p>A quick trim or a full studio.</p><button class="try" type="button" data-try="edit">Trim a clip in the demo</button></header>
+          <dl>
+            <div><dt>Editor and Studio</dt><dd>Trim, crop, text, auto captions, music, stickers, keyframes and GIFs.</dd></div>
+            <div><dt>Vertical</dt><dd>For TikTok, Shorts and Reels, with your facecam in a box on top.</dd></div>
+            <div><dt>Montages</dt><dd>Cut to the beat of your song, plus automatic session recaps and meme captions.</dd></div>
+            <div><dt>Your week</dt><dd>Every Monday, last week's best clips in one short video, ready to share.</dd></div>
+            <div><dt>Bring your Medal clips</dt><dd>With their titles, games and dates, or straight from a Medal share link.</dd></div>
+          </dl>
         </div>
         <div class="group">
-          <div><h3>Share<small>With friends first.</small></h3><button type="button" class="try" data-try="lobby">Open the Lobby in the demo ↑</button></div>
-          <ul>
-            <li><b>The Lobby</b>A feed for you and your friends: likes, reactions, comments with timestamps, @tags and Clip of the Week.</li>
-            <li><b>Links that play in Discord</b>Share a clip up to 230 MB as a link that plays right in the chat (links last 2 days).</li>
-            <li><b>Fit for Discord</b>Shrinks a clip under the upload limit and copies it, ready to paste.</li>
-            <li><b>Friends and chats</b>Message friends, send pictures, GIFs and clips, and see what they're playing.</li>
-            <li><b>Post anywhere</b>TikTok, Instagram, X or Reddit in a couple of clicks.</li>
-            <li><b>Profiles</b>Your picture, banner, level, badges and the colors of your theme. Open anyone's from their name.</li>
-          </ul>
+          <header><h3>Share</h3><p>With your friends first.</p><button class="try" type="button" data-try="lobby">Open the Lobby in the demo</button></header>
+          <dl>
+            <div><dt>The Lobby</dt><dd>A feed for you and your friends: likes, reactions, comments with timestamps, tags and Clip of the Week.</dd></div>
+            <div><dt>Links that play in Discord</dt><dd>Share a clip up to 230 MB as a link that plays right in the chat.</dd></div>
+            <div><dt>Fit for Discord</dt><dd>Shrinks a clip under the upload limit and copies it, ready to paste.</dd></div>
+            <div><dt>Friends and chats</dt><dd>Message friends, send pictures and clips, and see what they're playing.</dd></div>
+            <div><dt>Post anywhere</dt><dd>TikTok, Instagram, X or Reddit in a couple of clicks.</dd></div>
+            <div><dt>Profiles</dt><dd>Your picture, banner, level, badges and the colours of your theme.</dd></div>
+          </dl>
         </div>
         <div class="group">
-          <div><h3>Live<small>Stream without another app.</small></h3></div>
-          <ul>
-            <li><b>YouTube or any RTMP server</b>Use your own stream key, the way OBS does.</li>
-            <li><b>Live in the Lobby</b>Stream inside Rewynd for your friends, people you tag, or everyone.</li>
-            <li><b>Overlays</b>Text, a live timer, your logo, YouTube chat, and alerts for donations, subs and goals.</li>
-            <li><b>Keeps recording</b>Instant replay and recording keep working while you're live.</li>
-          </ul>
+          <header><h3>Live</h3><p>Stream without another app.</p></header>
+          <dl>
+            <div><dt>YouTube or any RTMP server</dt><dd>Use your own stream key, the way OBS does.</dd></div>
+            <div><dt>Live in the Lobby</dt><dd>Stream inside Rewynd for your friends, people you tag, or everyone.</dd></div>
+            <div><dt>Overlays</dt><dd>Text, a live timer, your logo, chat, and alerts for donations, subs and goals.</dd></div>
+            <div><dt>Keeps recording</dt><dd>Instant replay and recording keep working while you're live.</dd></div>
+          </dl>
         </div>
         <div class="group">
-          <div><h3>Voice<small>What your friends hear.</small></h3><button type="button" class="try" data-try="voice">Try the voice changer ↑</button></div>
-          <ul>
-            <li><b>Voice changer</b>24 voices plus your own, built on the NWaves audio library: natural pitch, robot, whisper, choir, each as loud as your own voice.</li>
-            <li><b>Soundboard</b>Every sound at the same volume, starting instantly. Drag your own files in, or get sounds from the Market.</li>
-            <li><b>Rewynd Mic</b>A mic Discord, games and websites can pick, carrying your voice and your soundboard.</li>
-            <li><b>Bluetooth headphones</b>Connect them, and see their battery, without leaving your game.</li>
-          </ul>
+          <header><h3>Voice</h3><p>What your friends hear.</p><button class="try" type="button" data-try="voice">Try the voice changer</button></header>
+          <dl>
+            <div><dt>Voice changer</dt><dd>24 voices plus your own: deeper, robot, whisper, choir, each as loud as your real voice.</dd></div>
+            <div><dt>Soundboard</dt><dd>Every sound at the same volume, starting instantly. Drag your own files in, or get sounds from the Market.</dd></div>
+            <div><dt>Rewynd Mic</dt><dd>A mic Discord, games and websites can pick, carrying your voice and your soundboard.</dd></div>
+            <div><dt>Bluetooth headphones</dt><dd>Connect them and see their battery without leaving your game.</dd></div>
+          </dl>
         </div>
         <div class="group">
-          <div><h3>Make it yours<small>Your layout, your look.</small></h3><button type="button" class="try" data-try="themes">Change the theme ↑</button></div>
-          <ul>
-            <li><b>Themes</b>Presets, your own colors and outline, a picture background, UI sounds, and moving backgrounds: space, a black hole, aurora, a neon grid, or your own video.</li>
-            <li><b>The Market</b>Themes, sounds and voices people share, in one place. Badges show what each theme includes. Upload your own sounds.</li>
-            <li><b>Library</b>Search, filter by game, star favorites. The storage cleaner never touches starred clips.</li>
-            <li><b>Performance</b>CPU, memory, disks, network and GPU with live graphs, like Task Manager.</li>
-          </ul>
+          <header><h3>Your look</h3><p>Your layout, your colours.</p><button class="try" type="button" data-try="themes">Change the theme in the demo</button></header>
+          <dl>
+            <div><dt>Themes</dt><dd>Presets, your own colours, a picture, UI sounds, and moving backgrounds: space, a black hole, aurora, a neon grid, or your own video.</dd></div>
+            <div><dt>The Market</dt><dd>Themes, sounds and voices people share, all in one place.</dd></div>
+            <div><dt>Library</dt><dd>Search, filter by game and star favourites. The storage cleaner never touches starred clips.</dd></div>
+            <div><dt>Performance</dt><dd>CPU, memory, disks, network and GPU with live graphs, like Task Manager.</dd></div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="light">
-    <div class="wrap section light">
-      <div>
-        <p class="eyebrow">Light on your PC</p>
-        <h2 style="margin-top:14px">Your game gets the PC. Rewynd waits.</h2>
-        <p class="intro">The video is made by your graphics card's own encoder, and the overlay does almost nothing while it's closed.</p>
-        <div class="figs">
-          <div class="fig"><div class="v">~1<small>%</small></div><div class="l">of one CPU core while you play, overlay closed</div></div>
-          <div class="fig"><div class="v">140<small>MB</small></div><div class="l">of memory in use</div></div>
-          <div class="fig"><div class="v">144<small>fps</small></div><div class="l">recording at most, or up to 4K</div></div>
-          <div class="fig"><div class="v">5:00</div><div class="l">kept ready for instant replay (you pick the length)</div></div>
+  <section class="sec" id="light">
+    <div class="wrap">
+      <h2>Your game gets the PC.</h2>
+      <div class="light">
+        <div>
+          <p class="says">While you play with the overlay closed, Rewynd uses about <strong>1% of one CPU&nbsp;core</strong> and <strong>140&nbsp;MB of memory</strong>.</p>
+          <p class="more">Your graphics card's own video encoder does the recording, up to 144 fps or 4K. The overlay sleeps until you open it, and the replay length is yours to pick.</p>
         </div>
-      </div>
-      <div class="cmp">
-        <h3>Rewynd 1.5 got faster</h3>
-        <p class="sub">Measured on the same PC, 1.4.8 against 1.5. Shorter is better.</p>
-        <div class="bars" id="bars"></div>
-        <div class="legend"><span><i style="background:#3a3e52"></i>1.4.8</span><span><i style="background:linear-gradient(90deg,var(--accent),var(--accent2))"></i>1.5</span></div>
+        <figure class="chart" style="margin:0">
+          <h3>Version 1.5 got faster</h3>
+          <p class="sub">Measured on the same PC, 1.4.8 against 1.5. Shorter is better.</p>
+          <div class="bars">
+            <div class="bar"><div class="bl"><span>Memory in use</span><b>71 MB less</b></div>
+              <div class="row was"><i style="width:100%"></i><span>211 MB</span></div><div class="row now"><i style="width:66%"></i><span>140 MB</span></div></div>
+            <div class="bar"><div class="bl"><span>Building the overlay</span><b>3.0× faster</b></div>
+              <div class="row was"><i style="width:100%"></i><span>1,171 ms</span></div><div class="row now"><i style="width:33%"></i><span>387 ms</span></div></div>
+            <div class="bar"><div class="bl"><span>Performance widget, each update</span><b>6.2× faster</b></div>
+              <div class="row was"><i style="width:100%"></i><span>24.9 ms</span></div><div class="row now"><i style="width:16%"></i><span>4.0 ms</span></div></div>
+            <div class="bar"><div class="bl"><span>Highlight AI, each check</span><b>2.9× faster</b></div>
+              <div class="row was"><i style="width:100%"></i><span>8.4 ms</span></div><div class="row now"><i style="width:35%"></i><span>2.9 ms</span></div></div>
+            <div class="bar"><div class="bl"><span>Stream overlays, each frame</span><b>2.9× faster</b></div>
+              <div class="row was"><i style="width:100%"></i><span>5.8 ms</span></div><div class="row now"><i style="width:34%"></i><span>2.0 ms</span></div></div>
+            <div class="bar"><div class="bl"><span>Recording sound, per second</span><b>2.0× faster</b></div>
+              <div class="row was"><i style="width:100%"></i><span>4.8 ms</span></div><div class="row now"><i style="width:50%"></i><span>2.4 ms</span></div></div>
+          </div>
+          <figcaption class="key"><span><i style="background:#4a4578"></i>1.4.8</span><span><i style="background:var(--chalk)"></i>1.5</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap section">
-      <p class="eyebrow">Hotkeys</p>
-      <h2 style="margin-top:14px">Never leave the game.</h2>
+  <section class="sec" id="hotkeys">
+    <div class="wrap">
+      <h2>Never leave the game.</h2>
       <p class="intro">These are the defaults. Change any of them in Settings.</p>
-      <div class="keys">
-        <div><span>Open or close the overlay</span><span class="key"><kbd>Alt</kbd>+<kbd>Z</kbd></span></div>
-        <div><span>Save a clip</span><span class="key"><kbd>Alt</kbd>+<kbd>C</kbd></span></div>
-        <div><span>Instant replay on or off</span><span class="key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></span></div>
-        <div><span>Start or stop recording</span><span class="key"><kbd>Alt</kbd>+<kbd>R</kbd></span></div>
-        <div><span>Pause or resume recording</span><span class="key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd></span></div>
-        <div><span>Screenshot</span><span class="key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd></span></div>
-        <div><span>Screenshot an area</span><span class="key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd></span></div>
-        <div><span>Mic on or off for all apps</span><span class="key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd></span></div>
-        <div><span>Camera on or off for all apps</span><span class="key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd></span></div>
-        <div><span>Voice changer on or off</span><span class="key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></span></div>
+      <div class="hk">
+        <div><span>Open or close the overlay</span><span class="keys-inline"><kbd>Alt</kbd>+<kbd>Z</kbd></span></div>
+        <div><span>Save a clip</span><span class="keys-inline"><kbd>Alt</kbd>+<kbd>C</kbd></span></div>
+        <div><span>Instant replay on or off</span><span class="keys-inline"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></span></div>
+        <div><span>Start or stop recording</span><span class="keys-inline"><kbd>Alt</kbd>+<kbd>R</kbd></span></div>
+        <div><span>Pause or resume recording</span><span class="keys-inline"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd></span></div>
+        <div><span>Screenshot</span><span class="keys-inline"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd></span></div>
+        <div><span>Screenshot an area</span><span class="keys-inline"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd></span></div>
+        <div><span>Voice changer on or off</span><span class="keys-inline"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></span></div>
+        <div><span>Mic on or off for all apps</span><span class="keys-inline"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd></span></div>
+        <div><span>Camera on or off for all apps</span><span class="keys-inline"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd></span></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="install">
-    <div class="wrap section install">
-      <div>
-        <p class="eyebrow">Install</p>
-        <h2 style="margin-top:14px">Ready in a minute.</h2>
+  <section class="sec" id="install">
+    <div class="wrap">
+      <h2>Set up in a minute.</h2>
+      <div class="install">
         <ol>
-          <li><div><b>Download Rewynd-Setup.exe</b><p>About 210 MB, straight from the official GitHub releases.</p></div></li>
-          <li><div><b>Open it</b><p>If Windows says "Windows protected your PC", click More info, then Run anyway. Rewynd isn't signed with a paid certificate.</p></div></li>
-          <li><div><b>Click Install</b><p>Rewynd starts in the tray. Press Alt+Z in any game to open the overlay.</p></div></li>
+          <li><div><h3>Download the installer</h3><p><a href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe">Rewynd-Setup.exe</a> is about 210 MB, straight from the official GitHub releases.</p></div></li>
+          <li><div><h3>Open it</h3><p>If Windows says "Windows protected your PC", click More info, then Run anyway. Rewynd isn't signed with a paid certificate yet.</p></div></li>
+          <li><div><h3>Click Install</h3><p>Rewynd starts in the tray. Open any game and press <span class="keys-inline"><kbd>Alt</kbd>+<kbd>Z</kbd></span>.</p></div></li>
         </ol>
-      </div>
-      <div class="reqs">
-        <div><span>Works on</span><span>Windows 10 (2004 or newer) or 11, 64-bit</span></div>
-        <div><span>Admin rights</span><span>Not needed</span></div>
-        <div><span>Updates</span><span>Built in: one click, and it restarts</span></div>
-        <div><span>Your recordings</span><span>Saved on your PC, kept if you uninstall</span></div>
-        <div><span>Uninstall</span><span>Settings, Apps, Installed apps, Rewynd</span></div>
-        <a class="btn go" style="justify-self:start;margin-top:6px" href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe">Download Rewynd</a>
+        <dl class="facts">
+          <dt>Works on</dt><dd>Windows 10 (version 2004 or newer) or 11, 64-bit</dd>
+          <dt>Admin rights</dt><dd>Not needed</dd>
+          <dt>Updates</dt><dd>Built in: one click, and it restarts</dd>
+          <dt>Your recordings</dt><dd>Saved on your PC, and kept if you uninstall</dd>
+          <dt>Uninstall</dt><dd>Windows Settings, then Apps, then Installed apps</dd>
+        </dl>
       </div>
     </div>
   </section>
@@ -683,8 +728,8 @@ footer .mark { width: 20px; height: 20px; }
     <div class="wrap">
       <h2>The next good play is yours to keep.</h2>
       <div class="cta">
-        <a class="btn go" href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe">Download for Windows</a>
-        <a class="btn" href="https://github.com/aadomy21/Rewynd/releases/latest">What's new in 1.6.1</a>
+        <a class="btn save" href="https://github.com/aadomy21/Rewynd/releases/latest/download/Rewynd-Setup.exe"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
+        <a class="btn" href="https://github.com/aadomy21/Rewynd/releases/latest">See what's new in 2.0</a>
       </div>
     </div>
   </section>
@@ -693,11 +738,10 @@ footer .mark { width: 20px; height: 20px; }
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Rewynd</a>
+    <a href="dashboard.html">Dashboard</a>
     <a href="https://github.com/aadomy21/Rewynd/releases">Releases</a>
     <a href="https://github.com/aadomy21/Rewynd#readme">Read me</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="terms.html">Terms &amp; rules</a>
-    <span>For Windows 10 and 11</span>
+    <a href="terms.html">Terms and community rules</a>
   </div>
 </footer>
 
@@ -709,14 +753,6 @@ footer .mark { width: 20px; height: 20px; }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rnd = (a, b) => a + Math.random() * (b - a);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---------------------------------------------------------------- speed chart (from the 1.5 update log)
-  const rows = [["Memory in use", 211, 140, "MB"], ["Building the overlay", 1171, 387, "ms"], ["Performance widget, each update", 24.9, 4.0, "ms"],
-    ["Highlight AI, each check", 8.4, 2.9, "ms"], ["Stream overlays, each frame", 5.8, 2.0, "ms"], ["Recorder's sound, per second", 4.8, 2.4, "ms"]];
-  const fmt = (v, u) => (v >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(1)) + " " + u;
-  $("#bars").innerHTML = rows.map(([n, was, now, u]) => `<div class="bar"><div class="top"><span>${n}</span><span>${u === "MB" ? `${was - now} MB less` : `${(was / now).toFixed(1)}× faster`}</span></div>
-    <div class="track"><div class="was" style="width:100%"></div><div class="now" style="width:${(now / was * 100).toFixed(1)}%"></div></div>
-    <div class="nums"><span>${fmt(was, u)}</span><span>${fmt(now, u)}</span></div></div>`).join("");
 
   // ---------------------------------------------------------------- sound (made on the fly, nothing downloaded)
   let AC = null, master = null, soundOn = true;
