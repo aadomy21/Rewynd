@@ -384,7 +384,8 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
               <h1><span id="meName"></span><span class="tag adm" id="meAdmin" hidden>Admin</span></h1>
               <p class="bio" id="meBio"></p>
             </div>
-            <button class="btn small" type="button" id="bioEdit">Edit bio</button>
+            <span class="more" id="profEdit"><button class="btn small" type="button" id="profBtn" aria-haspopup="menu" aria-expanded="false">Edit profile</button></span>
+            <input type="file" id="picIn" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
           </div>
           <form class="editbio" id="bioForm" hidden>
             <textarea class="input" id="bioIn" maxlength="160" aria-label="Bio"></textarea>
@@ -629,13 +630,17 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
     else { el.style.backgroundImage = ""; el.textContent = (p.username || "?")[0].toUpperCase(); }
   }
 
+  function setBanner() {
+    $("#banner").style.backgroundImage = profile.banner_url ? `linear-gradient(180deg, transparent 40%, rgba(23,25,34,.7)), url("${encodeURI(profile.banner_url)}")` : "";
+  }
+
   function render({ card, look, badges, week }) {
     $("#who").hidden = false; $("#navDl").hidden = true;
     setAvatar($("#navAv"), profile); setAvatar($("#meAv"), profile);
     $("#navName").textContent = "@" + profile.username;
     $("#meName").textContent = "@" + profile.username;
     $("#meAdmin").hidden = !profile.is_admin;
-    if (profile.banner_url) $("#banner").style.backgroundImage = `linear-gradient(180deg, transparent 40%, rgba(23,25,34,.7)), url("${encodeURI(profile.banner_url)}")`;
+    setBanner();
     renderBio();
 
     const xp = Number(look?.xp ?? week?.xp ?? 0), L = level(xp);
@@ -690,12 +695,14 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
     dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
     play: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-opacity=".5"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg>',
   };
-  const MOD_TAG = { review: '<span class="tag wait" title="Only you can see it for now. New accounts get a check before their clips go out.">In review</span>',
+  const underReview = (c) => c.moderation === "held" || c.moderation === "locked" || c.status === "held";
+  const REVIEW_TAG = '<span class="tag wait" title="An admin looks at it before it goes out. It can\'t be deleted until then.">Under review</span>';
+  const MOD_TAG = { held: REVIEW_TAG, locked: REVIEW_TAG, review: '<span class="tag wait" title="Only you can see it for now. New accounts get a check before their clips go out.">In review</span>',
     hidden: '<span class="tag bad" title="Hidden from the Lobby until an admin looks at it">Hidden</span>',
-    removed: '<span class="tag bad" title="Taken down by the automatic check">Removed</span>' };
-  const statusTag = (c) => MOD_TAG[c.moderation] ?? statusTagPlain(c);
+    removed: '<span class="tag bad" title="This clip was not approved, so it is not in the Lobby">Not approved</span>' };
+  const statusTag = (c) => underReview(c) ? REVIEW_TAG : MOD_TAG[c.moderation] ?? statusTagPlain(c);
   const statusTagPlain = (c) => c.status === "ready" ? (c.visibility === "public" ? '<span class="tag pub">Public</span>' : '<span class="tag prv">Private</span>')
-    : c.status === "failed" ? '<span class="tag bad">Upload failed</span>' : `<span class="tag wait">${c.status === "waiting" ? "Waiting" : c.status === "uploading" ? "Uploading" : "Processing"}</span>`;
+    : c.status === "failed" ? '<span class="tag bad" title="Open Rewynd to see why">Not posted</span>' : `<span class="tag wait">${c.status === "waiting" ? "Waiting" : c.status === "uploading" ? "Uploading" : "Processing"}</span>`;
 
   function renderClips() {
     const q = $("#q").value.trim().toLowerCase(), sort = $("#sort").value;
@@ -761,7 +768,7 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
         <a role="menuitem" href="${esc(link)}" target="_blank" rel="noopener">Open share page</a>
         <hr><button role="menuitem" type="button" data-act="edit">Rename or change visibility</button>
         <button role="menuitem" type="button" data-act="vis">Make ${c.visibility === "public" ? "private" : "public"}</button>
-        <hr><button role="menuitem" type="button" class="red" data-act="del">Delete</button>`;
+        ${underReview(c) ? "" : '<hr><button role="menuitem" type="button" class="red" data-act="del">Delete</button>'}`;
       m.addEventListener("click", (ev) => { const a = ev.target.closest("[data-act]"); if (a) clipAct(a.dataset.act, c); else if (ev.target.closest("a")) closeMenus(); });
       document.body.append(m); placeMenu(m, b);
       menuBtn = b; b.setAttribute("aria-expanded", "true");
@@ -828,7 +835,8 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
       const thumb = r.youtube_id ? `<div class="mthumb" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(r.youtube_id)}/mqdefault.jpg')"></div>` : `<div class="mthumb none">${r.moderation === "held" || r.moderation === "locked" ? "press Watch" : "no video"}</div>`;
       const tag = r.moderation === "held" ? '<span class="tag wait">Flagged, waiting for you</span>' : r.moderation === "locked" ? '<span class="tag bad">Reported, kept</span>' : r.sending ? '<span class="tag wait">Approved, not on YouTube yet</span>' : r.moderation === "review" ? '<span class="tag wait">In review</span>' : r.moderation === "hidden" ? '<span class="tag bad">Hidden</span>' : '<span class="tag bad">Removed</span>';
       const held = r.moderation === "held", locked = r.moderation === "locked", inStore = held || locked;
-      const btn = (act, label, cls = "") => `<button class="btn small ${cls}" type="button" data-m="${act}">${label}</button>`;
+      const TIP = { storeApprove: "Posts it to the Lobby and deletes it from storage", decline: "Deletes the clip and puts a flag with your reason on the account", report: "Only if it may involve a minor: locks the clip as evidence so nobody can delete it" };
+      const btn = (act, label, cls = "") => `<button class="btn small ${cls}" type="button" data-m="${act}"${TIP[act] ? ` title="${TIP[act]}"` : ""}>${label}</button>`;
       const acts = held ? btn("watch", "Watch") + btn("storeApprove", "Approve", "go") + btn("decline", "Decline", "danger") + btn("report", "Report", "danger")
         : locked ? btn("watch", "Watch")
         : r.sending ? btn("send", "Continue upload", "go")
@@ -940,8 +948,9 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
   }
 
   // ------------------------------------------------------------------ bio
-  $("#bioEdit").addEventListener("click", () => { $("#bioForm").hidden = false; $("#bioEdit").hidden = true; $("#bioIn").value = profile.bio || ""; bioCount(); $("#bioIn").focus(); });
-  $("#bioCancel").addEventListener("click", () => { $("#bioForm").hidden = true; $("#bioEdit").hidden = false; });
+  const closeBio = () => { $("#bioForm").hidden = true; $("#profEdit").hidden = false; };
+  function openBio() { $("#bioForm").hidden = false; $("#profEdit").hidden = true; $("#bioIn").value = profile.bio || ""; bioCount(); $("#bioIn").focus(); }
+  $("#bioCancel").addEventListener("click", closeBio);
   const bioCount = () => ($("#bioLeft").textContent = $("#bioIn").value.length + " / 160");
   $("#bioIn").addEventListener("input", bioCount);
   $("#bioForm").addEventListener("submit", async (e) => {
@@ -951,8 +960,75 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
       const { error } = await sb.from("profiles").update({ bio }).eq("id", me.id);
       if (error) { toast("Couldn't save: " + error.message, true); return; }
     }
-    profile.bio = bio; renderBio(); $("#bioForm").hidden = true; $("#bioEdit").hidden = false; toast("Bio saved");
+    profile.bio = bio; renderBio(); closeBio(); toast("Bio saved");
   });
+
+  // ------------------------------------------------------------------ profile picture and banner (the same sizes as the app makes)
+  const PICS = { avatar: { col: "avatar_url", w: 320, h: 320, name: "Profile picture" }, banner: { col: "banner_url", w: 1500, h: 375, name: "Banner" } };
+  let picKind = "avatar";
+  $("#profBtn").addEventListener("click", () => {
+    const b = $("#profBtn"), again = menuBtn === b; closeMenus(); if (again) return;
+    const m = document.createElement("div"); m.className = "menu"; m.setAttribute("role", "menu");
+    const item = (act, label, cls = "") => `<button role="menuitem" type="button" class="${cls}" data-p="${act}">${label}</button>`;
+    m.innerHTML = item("avatar", "Change profile picture") + item("banner", "Change banner") + item("bio", "Edit bio")
+      + (profile.avatar_url || profile.banner_url ? "<hr>" : "")
+      + (profile.avatar_url ? item("rm-avatar", "Remove profile picture", "red") : "") + (profile.banner_url ? item("rm-banner", "Remove banner", "red") : "");
+    m.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-p]")?.dataset.p; if (!act) return;
+      closeMenus();
+      if (act === "bio") openBio();
+      else if (act.startsWith("rm-")) savePic(act.slice(3), null);
+      else { picKind = act; $("#picIn").value = ""; $("#picIn").click(); }
+    });
+    document.body.append(m); placeMenu(m, b);
+    menuBtn = b; b.setAttribute("aria-expanded", "true"); $("button", m).focus();
+  });
+  $("#picIn").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) savePic(picKind, f); });
+
+  /** The middle of the picture, cut to shape. GIFs stay as they are so they keep moving. */
+  async function shapePic(file, { w, h }) {
+    if (file.type === "image/gif") {
+      if (file.size > 5 << 20) throw new Error("That GIF is too big (5 MB max).");
+      return { blob: file, ext: "gif", type: "image/gif" };
+    }
+    if (file.size > 30 << 20) throw new Error("That picture is too big (30 MB max).");
+    const img = await createImageBitmap(file).catch(() => { throw new Error("This file isn't a picture the browser can open."); });
+    const k = Math.min(img.width / w, img.height / h), cw = w * k, ch = h * k;
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.fillStyle = "#16142b"; g.fillRect(0, 0, w, h);
+    g.drawImage(img, (img.width - cw) / 2, (img.height - ch) / 2, cw, ch, 0, 0, w, h);
+    const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
+    if (!blob) throw new Error("The browser couldn't save that picture.");
+    return { blob, ext: "jpg", type: "image/jpeg" };
+  }
+  const randomName = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  async function savePic(kind, file) {
+    const k = PICS[kind], old = profile[k.col], btn = $("#profBtn");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      let url = "";
+      if (file) {
+        const p = await shapePic(file, k);
+        if (DEMO) url = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(p.blob); });
+        else {
+          const path = `${me.id}/${randomName()}.${p.ext}`;
+          const { error } = await sb.storage.from("profile").upload(path, p.blob, { contentType: p.type });
+          if (error) throw error;
+          url = sb.storage.from("profile").getPublicUrl(path).data.publicUrl;
+        }
+      }
+      if (!DEMO) {
+        const { error } = await sb.from("profiles").update({ [k.col]: url }).eq("id", me.id);
+        if (error) throw error;
+        const base = sb.storage.from("profile").getPublicUrl("x").data.publicUrl.slice(0, -1);
+        if (old?.startsWith(base + me.id + "/")) sb.storage.from("profile").remove([old.slice(base.length)]).catch(() => {});
+      }
+      profile[k.col] = url;
+      setAvatar($("#navAv"), profile); setAvatar($("#meAv"), profile); setBanner();
+      toast(k.name + (file ? " saved" : " removed"));
+    } catch (err) { toast("Couldn't save: " + (err.message || err), true); }
+    btn.disabled = false; btn.textContent = "Edit profile";
+  }
 
   // ------------------------------------------------------------------ app settings (synced by the app into public.app_settings)
   const QUALITY = ["Recommended — 1920p, 30 fps", "Smooth — 1920p, 60 fps (games)", "Full detail — native size, 30 fps", "Light — 1440p, 30 fps (smallest)", "Native 60 — native size, 60 fps", "High refresh — 1920p, 120 fps", "Esports — 1920p, 144 fps", "4K — up to 3840p, 60 fps"];

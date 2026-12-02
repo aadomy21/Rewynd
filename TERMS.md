@@ -48,6 +48,8 @@ Everything you post, send, stream or share must follow these rules. Breaking the
 
 **Reporting:** If you see something that breaks these rules, report it in the Lobby. We may review, remove or keep content as needed to keep Rewynd safe.
 
+**How we keep the Lobby safe:** Clips you post wait in Rewynd's private storage and are checked automatically for sexual content before others can see them. Clips that fail wait for an admin, who may watch them and approve or decline them. Declined clips are deleted, and the reason is kept with your account where only admins can see it. New accounts can post 24 hours after signing up, and their first clips may wait for a check before others see them. Everyone can post a limited number of clips a day. Clips with several reports are hidden until we look at them. Banned accounts, and the computers they posted from, can't post again. Material that sexualises minors is removed and reported to the authorities as the law requires.
+
 ## 5. Your content
 
 - You keep ownership of the clips, sounds, themes, messages and other content you make.
@@ -58,6 +60,8 @@ Everything you post, send, stream or share must follow these rules. Breaking the
 
 - Recordings, clips and screenshots stay on your computer unless you choose to post or share them.
 - If you use the Lobby, Rewynd stores what's needed to run it: your account, profile, the clips you post, comments, likes, messages, friends, and what you're playing if you turn that on. Posted clips are stored on online services Rewynd uses for video.
+- To check posted clips, a few still pictures from each one are sent to an automatic content-checking service.
+- When you post a clip, Rewynd sends a one-way code made from your computer's Windows install id (it can't be turned back into the id or identify you by itself), so bans also apply to the computer.
 - Rewynd doesn't sell your personal information.
 - You can delete your clips and messages, or ask for your account to be deleted.
 
