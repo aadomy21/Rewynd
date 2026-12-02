@@ -119,6 +119,8 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .mod { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 14px; align-items: start; }
 .mod .mthumb { aspect-ratio: 16 / 9; border-radius: 10px; background: #0b0c11 center / cover no-repeat; border: 1px solid var(--line); }
 .mod .mthumb.none { display: grid; place-items: center; color: var(--dim); font: 600 12px var(--mono); }
+.mod video { grid-column: 1 / -1; width: 100%; max-height: 60vh; border-radius: 10px; background: #0b0c11; }
+.mod .flags { color: var(--dim); font-size: 13.5px; margin: 0 0 10px; padding-left: 18px; }
 .mod .tt { font-weight: 600; overflow-wrap: anywhere; }
 .mod .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .mod .note { color: var(--dim); font-size: 13.5px; margin-bottom: 10px; overflow-wrap: anywhere; }
@@ -807,6 +809,7 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
   // ------------------------------------------------------------------ moderation (admins only; the server checks again)
   let modRows = [];
   const MOD_SAMPLE = [
+    { id: "m0", owner: "u1", owner_name: "newguy_44", title: "late night lobby", game: "Roblox", visibility: "public", status: "held", moderation: "held", moderation_note: "The picture check found sexual content (0.71)", scan_state: "flagged", youtube_id: null, created_at: new Date(Date.now() - 300e3).toISOString(), reports: 0, owner_banned: false, sending: false, flags: 2, flag_reasons: ["insane flick: sexual content", "my clip: nudity"] },
     { id: "m1", owner: "u1", owner_name: "newguy_44", title: "insane flick", game: "Valorant", visibility: "public", status: "failed", moderation: "removed", moderation_note: "Removed by the picture check: sexual content (0.93)", scan_state: "flagged", youtube_id: null, created_at: new Date(Date.now() - 3600e3).toISOString(), reports: 0, owner_banned: false },
     { id: "m2", owner: "u2", owner_name: "tryhard", title: "1v3 on Mirage", game: "Counter-Strike 2", visibility: "public", status: "ready", moderation: "hidden", moderation_note: "Hidden automatically: 3 reports", scan_state: "passed", youtube_id: null, created_at: new Date(Date.now() - 7200e3).toISOString(), reports: 3, owner_banned: false },
     { id: "m3", owner: "u3", owner_name: "user_1a2b3c4d", title: "first clip!!", game: "Roblox", visibility: "public", status: "ready", moderation: "review", moderation_note: "", scan_state: "passed", youtube_id: null, created_at: new Date(Date.now() - 600e3).toISOString(), reports: 0, owner_banned: false },
@@ -822,16 +825,23 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
     $("#modSub").textContent = n ? `${n} clip${n === 1 ? "" : "s"} to look at.` : "Nothing to look at right now.";
     const scan = { passed: "Check passed", flagged: "Check flagged it", skipped: "Not checked", scanning: "Checking", none: "Not checked yet" };
     $("#modList").innerHTML = modRows.map((r) => {
-      const thumb = r.youtube_id ? `<div class="mthumb" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(r.youtube_id)}/mqdefault.jpg')"></div>` : `<div class="mthumb none">no video</div>`;
-      const tag = r.moderation === "review" ? '<span class="tag wait">In review</span>' : r.moderation === "hidden" ? '<span class="tag bad">Hidden</span>' : '<span class="tag bad">Removed</span>';
+      const thumb = r.youtube_id ? `<div class="mthumb" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(r.youtube_id)}/mqdefault.jpg')"></div>` : `<div class="mthumb none">${r.moderation === "held" || r.moderation === "locked" ? "press Watch" : "no video"}</div>`;
+      const tag = r.moderation === "held" ? '<span class="tag wait">Flagged, waiting for you</span>' : r.moderation === "locked" ? '<span class="tag bad">Reported, kept</span>' : r.sending ? '<span class="tag wait">Approved, not on YouTube yet</span>' : r.moderation === "review" ? '<span class="tag wait">In review</span>' : r.moderation === "hidden" ? '<span class="tag bad">Hidden</span>' : '<span class="tag bad">Removed</span>';
+      const held = r.moderation === "held", locked = r.moderation === "locked", inStore = held || locked;
+      const btn = (act, label, cls = "") => `<button class="btn small ${cls}" type="button" data-m="${act}">${label}</button>`;
+      const acts = held ? btn("watch", "Watch") + btn("storeApprove", "Approve", "go") + btn("decline", "Decline", "danger") + btn("report", "Report", "danger")
+        : locked ? btn("watch", "Watch")
+        : r.sending ? btn("send", "Continue upload", "go")
+        : null;
       return `<article class="card mod" data-id="${esc(r.id)}">${thumb}<div>
         <div class="tt">${esc(r.title)}</div>
         <div class="tags">${tag}<span class="tag">@${esc(r.owner_name)}</span>${r.owner_banned ? '<span class="tag bad">Banned</span>' : ""}<span class="tag">${esc(scan[r.scan_state] ?? r.scan_state)}</span>${r.reports ? `<span class="tag wait">${r.reports} report${r.reports === 1 ? "" : "s"}</span>` : ""}<span class="tag">${esc(ago(r.created_at))}</span></div>
         ${r.moderation_note ? `<div class="note">${esc(r.moderation_note)}</div>` : ""}
+        ${r.flags ? `<div class="note">${r.flags} clip${r.flags === 1 ? "" : "s"} declined before:</div><ul class="flags">${(r.flag_reasons || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         <div class="acts">
-          ${r.moderation !== "removed" ? `<button class="btn small go" type="button" data-m="approve">Approve</button>` : `<button class="btn small" type="button" data-m="seen">Mark as seen</button>`}
-          ${r.moderation === "review" ? `<button class="btn small" type="button" data-m="hide">Hide</button>` : ""}
-          ${r.moderation !== "removed" ? `<button class="btn small danger" type="button" data-m="delete">Delete clip</button>` : ""}
+          ${acts !== null ? acts : r.moderation !== "removed" ? `<button class="btn small go" type="button" data-m="approve">Approve</button>` : `<button class="btn small" type="button" data-m="seen">Mark as seen</button>`}
+          ${acts === null && r.moderation === "review" ? `<button class="btn small" type="button" data-m="hide">Hide</button>` : ""}
+          ${acts === null && r.moderation !== "removed" ? `<button class="btn small danger" type="button" data-m="delete">Delete clip</button>` : ""}
           ${r.owner_banned ? "" : `<button class="btn small danger" type="button" data-m="ban">Ban @${esc(r.owner_name)}</button>`}
         </div></div></article>`;
     }).join("") || `<div class="card pad dim">All clear.</div>`;
@@ -842,6 +852,7 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
     const r = modRows.find((x) => x.id === b.closest(".mod").dataset.id); if (!r) return;
     const act = b.dataset.m;
     if (act === "ban") { banUser(r); return; }
+    if (["watch", "storeApprove", "decline", "report", "send"].includes(act)) { await stored(r, act, b); return; }
     if (act === "delete" && !confirm(`Delete "${r.title}" and its video for good?`)) return;
     b.disabled = true;
     try {
@@ -855,6 +866,60 @@ kbd { font-family: var(--body); font-variation-settings: "wdth" 110; }
       toast({ approve: "Approved: it's in the Lobby now", hide: "Hidden", seen: "Marked as seen", delete: "Clip deleted" }[act]);
     } catch (err) { b.disabled = false; toast("Couldn't do that: " + (err.message || err), true); }
   });
+  // clips in Rewynd's own storage: flagged by the check, waiting for an admin
+  const STORE = "https://rewynd-share.rewynd-share.workers.dev";
+  async function store(path, id) {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(`${STORE}/lobby/${path}?id=${id}`, { method: "POST", headers: { authorization: "Bearer " + session?.access_token, "content-type": "application/json" }, body: "{}" });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(j.error || "storage answered " + r.status), { status: r.status });
+    return j;
+  }
+  async function fn(body) {
+    const { data, error } = await sb.functions.invoke("youtube", { body });
+    if (!error && !data?.error) return data;
+    let why = data?.error || error.message;
+    try { why = (await error.context.json()).error || why; } catch { /* no details */ }
+    throw new Error(why);
+  }
+  /** Storage to YouTube, a piece at a time. This page has to stay open; "Continue upload" picks it up again. */
+  async function sendOut(r, b) {
+    for (let tries = 0; ;) {
+      try {
+        const m = await store("move", r.id);
+        if (m.done) return;
+        tries = 0; b.textContent = `Uploading ${Math.round(100 * m.sent / m.size)}%`;
+      } catch (e) {
+        if ((e.status && e.status < 500) || ++tries > 4) throw e;
+        await new Promise((ok) => setTimeout(ok, 2000 * tries));
+      }
+    }
+  }
+  async function stored(r, act, b) {
+    const box = b.closest(".mod"), btns = $$("button", box);
+    let reason = "";
+    if (act === "decline" && (reason = prompt(`Why is "${r.title}" declined? It's deleted, and @${r.owner_name} gets a flag only admins see.`, r.moderation_note)) === null) return;
+    if (act === "report" && !confirm("Report keeps this clip locked as evidence: nobody can delete it from here. Use it if it may involve a minor, then report it to NCMEC (report.cybertip.org) or your local police. Don't download or share it.")) return;
+    btns.forEach((x) => (x.disabled = true));
+    try {
+      if (DEMO) { toast("Demo: nothing is changed"); }
+      else if (act === "watch") {
+        const { url } = await store("watch", r.id);
+        if (!$("video", box)) box.insertAdjacentHTML("afterbegin", '<video controls playsinline preload="metadata"></video>');
+        const v = $("video", box); v.src = url; v.play().catch(() => {});
+      } else if (act === "decline") { await store("delete", r.id); await fn({ action: "review", clip_id: r.id, act: "decline", reason }); toast("Declined: deleted, and the account is flagged"); }
+      else if (act === "report") { await store("lock", r.id); await fn({ action: "review", clip_id: r.id, act: "report" }); toast("Locked. Now report it at report.cybertip.org", true); }
+      else {
+        if (act === "storeApprove") { await fn({ action: "review", clip_id: r.id, act: "approve" }); r.sending = true; r.moderation = "ok"; }
+        b.textContent = "Uploading…"; await sendOut(r, b); toast("Approved: it's on its way to the Lobby");
+      }
+      if (act !== "watch" && !DEMO) await loadModeration();
+    } catch (err) {
+      toast("Couldn't do that: " + (err.message || err), true);
+      if (act !== "watch") await loadModeration();
+    }
+    btns.forEach((x) => (x.disabled = false));
+  }
   function banUser(r) {
     const d = $("#dlgBan");
     $("#banWho").textContent = "@" + r.owner_name; $("#banWhy").value = r.moderation_note || ""; $("#banDel").checked = r.moderation === "removed";
