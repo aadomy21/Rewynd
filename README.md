@@ -9,11 +9,14 @@ Record, clip, edit, stream and share your games — light on your PC. While you 
 ## Capture
 
 - **Instant replay** — save the last moments after something cool happens (Alt+C), from a controller (View + RB), or just say "clip that"
-- **Auto clips** — Rewynd notices big moments and saves them by itself while you play, plus kills, aces and wins in League of Legends and CS2
+- **Auto clips** — Rewynd notices big moments and saves them by itself while you play, plus kills, aces and wins in League of Legends, CS2 and Dota 2 (real matches only, not warmup or deathmatch)
+- **Rewind** — watch what instant replay is holding right now before you save anything (Ctrl+Alt+W)
+- **Replay when I die** — your last 10 seconds play in a corner window when you die, and **Clip every kill** saves every kill (CS2, League and Dota 2; both off until you turn them on)
+- **Recordings start 2 minutes early** when instant replay is on, and every clip remembers your FPS and ping, second by second, as **proof of lag**
 - **Record** full screen, one app, or just an area you drag — your PC's sound as one clean stream, your mic on its own track
 - **Screenshots** of the whole screen or just an area, copied so you can paste them anywhere
 - **Facecam** in a corner of your recordings, and mic noise removal for fans and hum
-- **Game detection** — Rewynd starts instant replay when a game opens, and shows a recap when it closes
+- **Game detection** — Rewynd starts instant replay when a game opens, and shows a session report when it closes: time played, kills, wins and your best moment
 - **FPS counter** on screen while you play, and a **Performance** panel like Task Manager: CPU, memory, every disk, Wi-Fi / Ethernet and GPU, each with a 60-second graph
 - **Up to 4K, or up to 144 fps**
 - **Phone remote** — save clips, play sounds and switch voices from your phone on the same Wi-Fi
@@ -21,8 +24,10 @@ Record, clip, edit, stream and share your games — light on your PC. While you 
 ## Edit
 
 - **Quick trim** right from the "Clip saved" pop-up — instant, no quality lost
-- **Editor + Studio** — trim, crop, text, music, stickers, keyframes, GIFs
+- **Editor + Studio** — trim, crop, text, music, stickers, keyframes, GIFs, FPS and ping on the video, and the keys you pressed
+- **Hide private info** — the Studio finds IP addresses, emails and words you choose on screen, and blurs them
 - **Make it vertical** for TikTok, Shorts and Reels, with a facecam box on top
+- **Photo editor** for screenshots: draw, arrows, boxes, circles, numbered markers, text, blur, an eraser and a colour picker
 - **Meme captions**, as a video or a GIF
 - **Montages** cut to the beat of your song, and automatic **session recaps**
 - **Auto captions** — what you say, on screen, made offline
@@ -33,7 +38,7 @@ Record, clip, edit, stream and share your games — light on your PC. While you 
 - **Share as a link** — clips up to 230 MB play right inside Discord, and open in a player page anywhere else (links last 2 days)
 - **Fit for Discord** — shrinks a clip under the upload limit and copies it, ready to paste
 - **Post to a Discord channel** automatically, and show what you're playing on your Discord profile
-- **The Lobby** — share clips with friends: feed, likes, reactions, comments with timestamps, @tags, Clip of the Week, and share links that open the clip in Rewynd
+- **The Lobby** — share clips with friends: feed, likes, reactions, comments with timestamps, @tags, Clip of the Week, a weekly challenge, **reaction videos** with your facecam, and share links that open the clip in Rewynd
 - **Friends & chats** — message friends, send pictures, GIFs and clips
 - **Post on TikTok, Instagram, X or Reddit** in a couple of clicks
 - **Profiles** with a picture, banner, level, badges, collections, hours recorded and **the colours of your theme**. Open anyone's from their name on a comment, a chat, people search or the Market
@@ -74,6 +79,7 @@ Record, clip, edit, stream and share your games — light on your PC. While you 
 | Open / close the overlay | Alt+Z |
 | Save a clip | Alt+C |
 | Instant replay on / off | Ctrl+Alt+B |
+| Open Rewind | Ctrl+Alt+W |
 | Start / stop recording | Alt+R |
 | Pause / resume recording | Ctrl+Alt+P |
 | Screenshot | Ctrl+Alt+S |
